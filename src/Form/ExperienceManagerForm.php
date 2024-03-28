@@ -117,9 +117,6 @@ class ExperienceManagerForm extends FormBase
             'account_id' => $accountID,
             'access_token' => $apitoken,
             'pathfora_config' => $lytics_experience ? $lytics_experience->getConfiguration() : '',
-            // 'experienceWizard' => [
-            //   'type' => 'module',
-            // ],
           ]
         ],
       ],

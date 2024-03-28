@@ -1,5 +1,5 @@
 import React, { useEffect, useState } from "react";
-import { Box, Button, Stack, Tab, Tabs } from "@mui/material";
+import { Box, Button, Stack, Tab, Tabs, Typography } from "@mui/material";
 
 import {
   Field,
@@ -56,7 +56,7 @@ import { TextAreaInput } from "./components/form/textarea";
 import { TextInput } from "./components/form/input";
 import { SelectInput } from "./components/form/select";
 import { SectionHeader } from "./components/form/sectionHeader";
-import { JSONInputWithHighlighting } from "./components/form/syntaxHighlighedTextArea";
+import { CodeEditor } from "./components/form/codeEditor";
 import { MessagingSection } from "./components/messaging";
 import { TargetingSection } from "./components/targeting";
 import { PositionSection } from "./components/position";
@@ -442,6 +442,11 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     updateValuesFromConfig(value);
   };
 
+  const handleCallbackChange = (value: string) => {
+    console.log(value);
+    // eval(value);
+  };
+
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
     // event.preventDefault();
     // const formData: { [key: string]: string } = {};
@@ -616,7 +621,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                   {/* Pathfora Editor Tab */}
                   <TabPanel value={advancedEditorTabValue} index={0}>
                     <Box>
-                      <JSONInputWithHighlighting
+                      <CodeEditor
                         value={renderedConfig}
                         onChange={handleConfigChange}
                       />
@@ -632,22 +637,63 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                   const [cbOnModalClose, setCbOnModalClose] = useState(""); */}
 
                   {/* Callback Function Editor Tab */}
-                  <TabPanel value={advancedEditorTabValue} index={2}>
-                    <Box>
-                      <JSONInputWithHighlighting
-                        value={""}
-                        onChange={handleConfigChange}
-                      />
-                    </Box>
+                  <TabPanel value={advancedEditorTabValue} index={1}>
+                    <Stack spacing={3}>
+                      <Stack>
+                        <Typography variant="h6">
+                          Confirm Action Callback
+                        </Typography>
+                        <Typography variant="body2">
+                          Call function with visitor presses the confirm button.
+                        </Typography>
+                        <CodeEditor
+                          value={cbCancelAction}
+                          onChange={handleCallbackChange}
+                          height={200}
+                        />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h6">
+                          Cancel Action Callback
+                        </Typography>
+                        <Typography variant="body2">
+                          Call function with visitor presses the cancel button.
+                        </Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h5">cbCloseAction</Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h5">cbOnInit</Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h5">cbOnLoad</Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h5">cbOnClick</Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+
+                      <Stack>
+                        <Typography variant="h5">cbOnModalClose</Typography>
+                        <CodeEditor value={""} onChange={handleConfigChange} />
+                      </Stack>
+                    </Stack>
                   </TabPanel>
 
                   {/* CSS Editor Tab */}
-                  <TabPanel value={advancedEditorTabValue} index={1}>
+                  <TabPanel value={advancedEditorTabValue} index={2}>
                     <Box>
-                      <JSONInputWithHighlighting
-                        value={""}
-                        onChange={handleConfigChange}
-                      />
+                      <CodeEditor value={""} onChange={handleConfigChange} />
                     </Box>
                   </TabPanel>
                 </Box>

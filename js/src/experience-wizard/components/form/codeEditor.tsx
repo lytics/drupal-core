@@ -1,17 +1,20 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useRef } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { Box, Chip, LinearProgress } from "@mui/material";
 import { CheckCircle } from "@mui/icons-material";
 
-interface SyntaxHighlightedTextAreaProps {
+interface CodeEditorProps {
   value: string;
+  height?: number;
   onChange: (value: string) => void;
 }
 
-export const JSONInputWithHighlighting: React.FC<
-  SyntaxHighlightedTextAreaProps
-> = ({ value, onChange }) => {
+export const CodeEditor: React.FC<CodeEditorProps> = ({
+  value,
+  onChange,
+  height = 600,
+}) => {
   const [codeString, setCodeString] = React.useState(value);
   const [isDirty, setIsDirty] = React.useState(false);
   const [showSaveAlert, setShowSaveAlert] = React.useState(false);
@@ -49,6 +52,7 @@ export const JSONInputWithHighlighting: React.FC<
       }
     };
   }, [timer]);
+
   return (
     <Box position={"relative"}>
       {isDirty && (
@@ -83,7 +87,7 @@ export const JSONInputWithHighlighting: React.FC<
         <CodeMirror
           value={codeString}
           theme={"dark"}
-          height="600px"
+          height={`${height}px`}
           extensions={[javascript({ jsx: true })]}
           onChange={onInputChange}
         />

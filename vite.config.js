@@ -43,7 +43,7 @@ function compileSCSS() {
 
 export default defineConfig({
   esbuild: {
-    target: "es2015",
+    target: "esnext",
   },
   server: {
     watch: {
