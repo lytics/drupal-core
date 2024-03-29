@@ -8,6 +8,8 @@ use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\lytics\Entity\LyticsExperience;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Component\Serialization\Json;
+use Drupal\Core\Render\Markup;
+
 
 class ExperienceManagerForm extends FormBase
 {
@@ -56,6 +58,7 @@ class ExperienceManagerForm extends FormBase
     $config = \Drupal::config('lytics.settings');
     $accountID = $config->get('account_id');
     $apitoken = $config->get('apitoken');
+    $config = $lytics_experience ? $lytics_experience->getConfiguration() : '';
 
     // dump lytics_experience values to see what is available
     // if ($lytics_experience) {
@@ -105,19 +108,33 @@ class ExperienceManagerForm extends FormBase
       ],
     ];
 
+    // $form['experience_wizard'] = [
+    //   // '#markup' => '<div id="experience-wizard-wrapper"></div>',
+    //   '#markup' => '<experience-wizard-wrapper
+    //       account-id="' . $accountID . '"
+    //       access-token="' . $apitoken . '"
+    //       pathfora-config="' . $lytics_experience ? $lytics_experience->getConfiguration() : '' . '"
+    //     ></experience-wizard-wrapper>',
+    //   '#attached' => [
+    //     'library' => [
+    //       'lytics/lytics-experience-wizard',
+    //       'lytics/lytics-styles',
+    //     ],
+    //     'drupalSettings' => [
+    //       'lytics' => [
+    //         'account_id' => $accountID,
+    //         'access_token' => $apitoken,
+    //         'pathfora_config' => $lytics_experience ? $lytics_experience->getConfiguration() : '',
+    //       ]
+    //     ],
+    //   ],
+    // ];
+
     $form['experience_wizard'] = [
-      '#markup' => '<div id="experience-wizard-wrapper"></div>',
+      '#markup' => Markup::create('<todo-item accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '"></todo-item>'),
       '#attached' => [
         'library' => [
-          'lytics/lytics-experience-wizard',
-          'lytics/lytics-styles',
-        ],
-        'drupalSettings' => [
-          'lytics' => [
-            'account_id' => $accountID,
-            'access_token' => $apitoken,
-            'pathfora_config' => $lytics_experience ? $lytics_experience->getConfiguration() : '',
-          ]
+          'lytics/lytics-web-component',
         ],
       ],
     ];

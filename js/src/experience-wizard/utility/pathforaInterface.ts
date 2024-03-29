@@ -27,41 +27,53 @@ export class PathforaHandler {
   // take specific care for potential callback functions
   serializeExperience(experience: any): any {
     // confirmAction.callback
-    if (experience.confirmAction && experience.confirmAction.callback) {
-      experience.confirmAction.callback =
-        experience.confirmAction.callback.toString();
+    if (
+      experience.config.confirmAction &&
+      experience.config.confirmAction.callback
+    ) {
+      console.log("found callback");
+      experience.config.confirmAction.callback =
+        experience.config.confirmAction.callback.toString();
+      console.log("cb", experience.config.confirmAction.callback);
     }
 
     // cancelAction.callback
-    if (experience.cancelAction && experience.cancelAction.callback) {
-      experience.cancelAction.callback =
-        experience.cancelAction.callback.toString();
+    if (
+      experience.config.cancelAction &&
+      experience.config.cancelAction.callback
+    ) {
+      experience.config.cancelAction.callback =
+        experience.config.cancelAction.callback.toString();
     }
 
     // closeAction.callback
-    if (experience.closeAction && experience.closeAction.callback) {
-      experience.closeAction.callback =
-        experience.closeAction.callback.toString();
+    if (
+      experience.config.closeAction &&
+      experience.config.closeAction.callback
+    ) {
+      experience.config.closeAction.callback =
+        experience.config.closeAction.callback.toString();
     }
 
     // onInit
-    if (experience.onInit) {
-      experience.onInit = experience.onInit.toString();
+    if (experience.config.onInit) {
+      experience.config.onInit = experience.config.onInit.toString();
     }
 
     // onLoad
-    if (experience.onLoad) {
-      experience.onLoad = experience.onLoad.toString();
+    if (experience.config.onLoad) {
+      experience.config.onLoad = experience.config.onLoad.toString();
     }
 
     // onClick
-    if (experience.onClick) {
-      experience.onClick = experience.onClick.toString();
+    if (experience.config.onClick) {
+      experience.config.onClick = experience.config.onClick.toString();
     }
 
     // onModalClose
-    if (experience.onModalClose) {
-      experience.onModalClose = experience.onModalClose.toString();
+    if (experience.config.onModalClose) {
+      experience.config.onModalClose =
+        experience.config.onModalClose.toString();
     }
 
     // translate object to json
@@ -86,53 +98,65 @@ export class PathforaHandler {
     };
 
     // confirmAction.callback
-    if (experience.confirmAction && experience.confirmAction.callback) {
-      experience.confirmAction.callback = createFunction(
-        experience.confirmAction.callback
+    if (
+      experience.config.confirmAction &&
+      experience.config.confirmAction.callback
+    ) {
+      experience.config.confirmAction.callback = createFunction(
+        experience.config.confirmAction.callback
       );
     }
 
     // cancelAction.callback
-    if (experience.cancelAction && experience.cancelAction.callback) {
-      experience.cancelAction.callback = createFunction(
-        experience.cancelAction.callback
+    if (
+      experience.config.cancelAction &&
+      experience.config.cancelAction.callback
+    ) {
+      experience.config.cancelAction.callback = createFunction(
+        experience.config.cancelAction.callback
       );
     }
 
     // closeAction.callback
-    if (experience.closeAction && experience.closeAction.callback) {
-      experience.closeAction.callback = createFunction(
-        experience.closeAction.callback
+    if (
+      experience.config.closeAction &&
+      experience.config.closeAction.callback
+    ) {
+      experience.config.closeAction.callback = createFunction(
+        experience.config.closeAction.callback
       );
     }
 
     // onInit
-    if (experience.onInit) {
-      experience.onInit = createFunction(experience.onInit);
+    if (experience.config.onInit) {
+      experience.config.onInit = createFunction(experience.config.onInit);
     }
 
     // onLoad
-    if (experience.onLoad) {
-      experience.onLoad = createFunction(experience.onLoad);
+    if (experience.config.onLoad) {
+      experience.config.onLoad = createFunction(experience.config.onLoad);
     }
 
     // onClick
-    if (experience.onClick) {
-      experience.onClick = createFunction(experience.onClick);
+    if (experience.config.onClick) {
+      experience.config.onClick = createFunction(experience.config.onClick);
     }
 
     // onModalClose
-    if (experience.onModalClose) {
-      experience.onModalClose = createFunction(experience.onModalClose);
+    if (experience.config.onModalClose) {
+      experience.config.onModalClose = createFunction(
+        experience.config.onModalClose
+      );
     }
 
     return experience;
   }
 
   testExperience(experience): void {
-    const config = experience.config;
+    let config = experience.config;
     config.id = "test-experience";
 
+    console.log("config", config);
     let module;
     switch (experience.details.type) {
       case "message":

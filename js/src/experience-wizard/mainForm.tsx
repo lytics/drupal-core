@@ -65,9 +65,9 @@ import { DisplayRulesSection } from "./components/displayRules";
 import { PathforaHandler } from "./utility/pathforaInterface";
 
 interface ExperienceWizardProps {
-  accountId: string;
-  accessToken: string;
-  pathforaConfig: string;
+  accountid: string;
+  accesstoken: string;
+  pathforaconfig: string;
 }
 
 const inputSpaceVert = 4;
@@ -95,9 +95,9 @@ function TabPanel(props: TabPanelProps) {
 }
 
 const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
-  accountId,
-  accessToken,
-  pathforaConfig,
+  accountid,
+  accesstoken,
+  pathforaconfig,
 }) => {
   // test
 
@@ -134,7 +134,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   const [editorTypeTabValue, setEditorTypeTabValue] = useState(0);
   const [basicEditorTabValue, setBasicEditorTabValue] = useState(0);
   const [advancedEditorTabValue, setAdvancedEditorTabValue] = useState(0);
-  const [renderedConfig, setRenderedConfig] = useState(pathforaConfig);
+  const [renderedConfig, setRenderedConfig] = useState(pathforaconfig);
   const [pathfora, setPathfora] = useState<any>();
 
   const [cbConfirmAction, setCbConfirmAction] = useState("");
@@ -197,9 +197,9 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   ];
 
   useEffect(() => {
-    // console.log("accountId", accountId);
-    // console.log("accessToken", accessToken);
-    // console.log("pathforaConfig", pathforaConfig);
+    // console.log("accountid", accountid);
+    // console.log("accesstoken", accesstoken);
+    // console.log("pathforaconfig", pathforaconfig);
   }, []);
 
   useEffect(() => {
@@ -217,7 +217,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   }, []);
 
   const testpathfora = () => {
-    const config = JSON.parse(renderedConfig);
+    let config = JSON.parse(renderedConfig);
     // const config = {
     //   id: "confirm-callback",
     //   layout: "modal",
@@ -231,10 +231,16 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     //   },
     // };
 
+    config.config.confirmAction = {
+      name: "custom confirm",
+      callback: renderCallbackFunction(cbConfirmAction),
+    };
+
     const friendlyExperience = pathfora?.serializeExperience(config);
     console.log(friendlyExperience);
 
     const experience = pathfora?.deserializeExperience(friendlyExperience);
+    experience;
     pathfora?.testExperience(experience);
   };
 
@@ -271,16 +277,8 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     setAdvancedEditorTabValue(newValue);
   };
 
-  // const handleBasicTabChange = (event, newValue) => {
-  //   setBasicEditorTabValue(newValue);
-  // };
-
-  // const handleAdvancedTabChange = (event, newValue) => {
-  //   setAdvancedEditorTabValue(newValue);
-  // };
-
   useEffect(() => {
-    updateValuesFromConfig(pathforaConfig);
+    updateValuesFromConfig(pathforaconfig);
   }, []);
 
   const handleChange = (fieldId: string, value: any) => {
@@ -442,9 +440,31 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     updateValuesFromConfig(value);
   };
 
+  const renderCallbackFunction = (value: string) => {
+    if (!value) {
+      return;
+    }
+    let callback;
+    try {
+      callback = Function('"use strict";return (' + value + ")")();
+    } catch (error) {
+      console.error("Invalid function:", error);
+      return;
+    }
+    if (typeof callback !== "function") {
+      console.error("Invalid function:", callback, "is not a function");
+      return;
+    }
+    return callback;
+  };
+
   const handleCallbackChange = (value: string) => {
-    console.log(value);
-    // eval(value);
+    if (!value) {
+      return;
+    }
+    const cb = renderCallbackFunction(value);
+    const cb2s = cb.toString();
+    setCbConfirmAction(cb2s);
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
@@ -647,7 +667,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                           Call function with visitor presses the confirm button.
                         </Typography>
                         <CodeEditor
-                          value={cbCancelAction}
+                          value={cbConfirmAction}
                           onChange={handleCallbackChange}
                           height={200}
                         />

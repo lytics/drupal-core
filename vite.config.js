@@ -162,6 +162,7 @@ export default defineConfig({
       input: {
         main: path.resolve(__dirname, "js/main.ts"),
         experienceWizard: path.resolve(__dirname, "js/experience-wizard.tsx"),
+        webCompoment: path.resolve(__dirname, "js/mycomponent.tsx"),
         inlineRecommendation: path.resolve(
           __dirname,
           "js/inline-recommendation.ts"

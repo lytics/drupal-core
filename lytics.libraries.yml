@@ -22,6 +22,14 @@ lytics-experience-wizard:
     - core/drupal
     - core/drupalSettings
 
+lytics-web-component:
+  version: 1.0
+  js:
+    js/webCompoment.js: { attributes: { type: "module", defer: true } }
+  dependencies:
+    - core/drupal
+    - core/drupalSettings
+
 lytics-styles:
   version: 1.0
   css:

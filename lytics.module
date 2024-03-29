@@ -95,10 +95,23 @@ function lytics_preprocess_page(&$variables)
 function lytics_theme()
 {
   return [
-    "lytics_install" => [
-      "variables" => [
-        "config" => NULL,
+    'todo_item' => [
+      'variables' => [
+        'content' => NULL,
+      ],
+    ],
+    'lytics_install' => [
+      'variables' => [
+        'config' => NULL,
       ],
     ],
   ];
+}
+
+/**
+ * Preprocess function for todo_item theme.
+ */
+function template_preprocess_todo_item(&$variables)
+{
+  $variables['content'] = '<todo-item>' . $variables['content'] . '</todo-item>';
 }
