@@ -1,10 +1,5 @@
 import React from "react";
-import {
-  FormGroup,
-  FormControlLabel,
-  FormControl,
-  Checkbox,
-} from "@mui/material";
+import { FormControlLabel, Checkbox } from "@mui/material";
 import { Field } from "../../data/pfa-fields";
 
 export interface CheckboxInputProps {

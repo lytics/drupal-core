@@ -51,6 +51,11 @@ import {
   HideAfterActionCancelHideDuration,
 } from "./fields/displayConditions/hideAfterAction";
 import { URLContains } from "./fields/displayConditions/urlContains";
+import { ConfirmAction } from "./fields/callbacks/confirmAction";
+import { CancelAction } from "./fields/callbacks/cancelAction";
+import { CloseAction } from "./fields/callbacks/closeAction";
+import { OnInit } from "./fields/callbacks/onInit";
+import { OnLoad } from "./fields/callbacks/onLoad";
 
 export interface Field {
   id: string;
@@ -129,11 +134,11 @@ export const hideAfterActionCancelHideCount = HideAfterActionCancelHideCount;
 export const hideAfterActionCancelHideDuration =
   HideAfterActionCancelHideDuration;
 export const urlContains = URLContains;
-
-//   urlContains array
-//        exclude
-//        match
-//        value
+export const confirmAction = ConfirmAction;
+export const cancelAction = CancelAction;
+export const closeAction = CloseAction;
+export const onInit = OnInit;
+export const onLoad = OnLoad;
 
 // form schema builder
 // Post MVP

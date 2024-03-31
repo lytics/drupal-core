@@ -16,9 +16,9 @@ const HelloWorld = () => {
   return (
     <Box p={0} bgcolor="#FFF">
       <ExperienceWizard
-        accountId={accountId || ""}
-        accessToken={accessToken || ""}
-        pathforaConfig={pathforaConfig || ""}
+        accountid={accountId || ""}
+        accesstoken={accessToken || ""}
+        pathforaconfig={pathforaConfig || ""}
       />
     </Box>
   );

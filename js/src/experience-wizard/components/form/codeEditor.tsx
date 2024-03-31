@@ -1,4 +1,4 @@
-import React, { useState, useEffect, useRef } from "react";
+import React, { useState, useEffect } from "react";
 import CodeMirror from "@uiw/react-codemirror";
 import { javascript } from "@codemirror/lang-javascript";
 import { Box, Chip, LinearProgress } from "@mui/material";
@@ -21,6 +21,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
+    console.log("value", value);
     setCodeString(value);
   }, [value]);
 

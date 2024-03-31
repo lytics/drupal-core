@@ -50,6 +50,11 @@ import {
   hideAfterActionCancelHideCount,
   hideAfterActionCancelHideDuration,
   urlContains,
+  confirmAction,
+  cancelAction,
+  closeAction,
+  onInit,
+  onLoad,
 } from "./data/pfa-fields";
 
 import { TextAreaInput } from "./components/form/textarea";
@@ -63,6 +68,9 @@ import { PositionSection } from "./components/position";
 import { BrandingSection } from "./components/branding";
 import { DisplayRulesSection } from "./components/displayRules";
 import { PathforaHandler } from "./utility/pathforaInterface";
+import { CallbackFnEditor } from "./components/form/callbackFn";
+
+import { removeEmptyObjects, getValueByDotNotation } from "./utility/objects";
 
 interface ExperienceWizardProps {
   accountid: string;
@@ -99,32 +107,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   accesstoken,
   pathforaconfig,
 }) => {
-  // test
-
-  // const obj = {
-  //   id: "confirm-callback",
-  //   layout: "modal",
-  //   msg: 'Click the "confirm" button to see the callback',
-  //   confirmAction: {
-  //     name: "custom confirm",
-  //     callback: function (event, payload) {
-  //       alert("confirm callback");
-  //       console.log(payload);
-  //     },
-  //   },
-  // };
-
-  // const testSerialize = serialize(obj);
-
-  // function deserialize(serializedJavascript) {
-  //   return eval("(" + serializedJavascript + ")");
-  // }
-
-  // const deserialized = deserialize(testSerialize);
-  // deserialized.confirmAction.callback();
-
-  // test
-
   const [formValues, setFormValues] = useState<{
     [key: string]: any;
   }>({});
@@ -136,14 +118,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   const [advancedEditorTabValue, setAdvancedEditorTabValue] = useState(0);
   const [renderedConfig, setRenderedConfig] = useState(pathforaconfig);
   const [pathfora, setPathfora] = useState<any>();
-
-  const [cbConfirmAction, setCbConfirmAction] = useState("");
-  const [cbCancelAction, setCbCancelAction] = useState("");
-  const [cbCloseAction, setCbCloseAction] = useState("");
-  const [cbOnInit, setCbOnInit] = useState("");
-  const [cbOnLoad, setCbOnLoad] = useState("");
-  const [cbOnClick, setCbOnClick] = useState("");
-  const [cbOnModalClose, setCbOnModalClose] = useState("");
 
   const fields: Field[] = [
     type,
@@ -194,6 +168,11 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     hideAfterActionCancelHideCount,
     hideAfterActionCancelHideDuration,
     urlContains,
+    confirmAction,
+    cancelAction,
+    closeAction,
+    onInit,
+    onLoad,
   ];
 
   useEffect(() => {
@@ -202,6 +181,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     // console.log("pathforaconfig", pathforaconfig);
   }, []);
 
+  // initalize the pathfora handler
   useEffect(() => {
     const pathforaHandler = async () => {
       try {
@@ -216,36 +196,29 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     pathforaHandler();
   }, []);
 
-  const testpathfora = () => {
+  useEffect(() => {
+    updateValuesFromConfig(pathforaconfig);
+  }, []);
+
+  useEffect(() => {
+    checkSourceLink();
+  }),
+    [formValues];
+
+  useEffect(() => {
+    const editConfig = document.getElementById(
+      "edit-configuration"
+    ) as HTMLInputElement;
+    if (editConfig) {
+      editConfig.value = renderConfiguration();
+    }
+  }, [formValues]);
+
+  const handlePathforaPreview = () => {
     let config = JSON.parse(renderedConfig);
-    // const config = {
-    //   id: "confirm-callback",
-    //   layout: "modal",
-    //   msg: 'Click the "confirm" button to see the callback',
-    //   confirmAction: {
-    //     name: "custom confirm",
-    //     callback: function (event, payload) {
-    //       alert("confirm callback");
-    //       console.log(payload);
-    //     },
-    //   },
-    // };
-
-    config.config.confirmAction = {
-      name: "custom confirm",
-      callback: renderCallbackFunction(cbConfirmAction),
-    };
-
-    const friendlyExperience = pathfora?.serializeExperience(config);
-    console.log(friendlyExperience);
-
-    const experience = pathfora?.deserializeExperience(friendlyExperience);
+    const experience = pathfora?.deserializeExperience(config);
     experience;
     pathfora?.testExperience(experience);
-  };
-
-  const getValueByDotNotation = (obj, path) => {
-    return path.split(".").reduce((acc, part) => acc && acc[part], obj);
   };
 
   const updateValuesFromConfig = (config: string) => {
@@ -254,6 +227,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     }
     const inboundPathforaConfig = JSON.parse(config);
 
+    // handle basic fields
     fields.forEach((field) => {
       const { id, render } = field;
       const value = getValueByDotNotation(inboundPathforaConfig, render);
@@ -277,10 +251,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     setAdvancedEditorTabValue(newValue);
   };
 
-  useEffect(() => {
-    updateValuesFromConfig(pathforaconfig);
-  }, []);
-
   const handleChange = (fieldId: string, value: any) => {
     setFormValues((prevFormValues) => ({
       ...prevFormValues,
@@ -289,29 +259,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
 
     checkDependency(fieldId, value);
   };
-
-  function removeEmptyObjects(object: any) {
-    for (const key in object) {
-      if (object.hasOwnProperty(key)) {
-        const value = object[key];
-        if (value && typeof value === "object") {
-          removeEmptyObjects(value);
-        }
-        if (
-          (value && typeof value === "object" && !Object.keys(value).length) ||
-          value === null ||
-          value === undefined
-        ) {
-          if (Array.isArray(object)) {
-            object.splice(Number(key), 1);
-          } else {
-            delete object[key];
-          }
-        }
-      }
-    }
-    return object;
-  }
 
   const renderConfiguration = () => {
     let config = {};
@@ -346,11 +293,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
 
     return output;
   };
-
-  useEffect(() => {
-    checkSourceLink();
-  }),
-    [formValues];
 
   const checkSourceLink = () => {
     const titleElement = document.getElementById(
@@ -418,15 +360,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     });
   };
 
-  useEffect(() => {
-    const editConfig = document.getElementById(
-      "edit-configuration"
-    ) as HTMLInputElement;
-    if (editConfig) {
-      editConfig.value = renderConfiguration();
-    }
-  }, [formValues]);
-
   const isFieldSet = (field: string): boolean => {
     return (
       formValues[field] !== undefined &&
@@ -458,13 +391,17 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     return callback;
   };
 
-  const handleCallbackChange = (value: string) => {
+  const handleCallbackChange = (field: Field, value: string) => {
+    console.log("inbound code", field.id, value);
     if (!value) {
       return;
     }
-    const cb = renderCallbackFunction(value);
-    const cb2s = cb.toString();
-    setCbConfirmAction(cb2s);
+    const callbackFn = renderCallbackFunction(value);
+    const callbackFnString = callbackFn.toString();
+    setFormValues((prevFormValues) => ({
+      ...prevFormValues,
+      [field.id]: callbackFnString,
+    }));
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
@@ -484,7 +421,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
       <Button
         variant="contained"
         color="primary"
-        onClick={testpathfora}
+        onClick={handlePathforaPreview}
         style={{
           position: "fixed",
           // top: "50%",
@@ -648,65 +585,34 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                     </Box>
                   </TabPanel>
 
-                  {/* const [cbConfirmAction, setCbConfirmAction] = useState("");
-                  const [cbCancelAction, setCbCancelAction] = useState("");
-                  const [cbCloseAction, setCbCloseAction] = useState("");
-                  const [cbOnInit, setCbOnInit] = useState("");
-                  const [cbOnLoad, setCbOnLoad] = useState("");
-                  const [cbOnClick, setCbOnClick] = useState("");
-                  const [cbOnModalClose, setCbOnModalClose] = useState(""); */}
-
                   {/* Callback Function Editor Tab */}
                   <TabPanel value={advancedEditorTabValue} index={1}>
                     <Stack spacing={3}>
-                      <Stack>
-                        <Typography variant="h6">
-                          Confirm Action Callback
-                        </Typography>
-                        <Typography variant="body2">
-                          Call function with visitor presses the confirm button.
-                        </Typography>
-                        <CodeEditor
-                          value={cbConfirmAction}
-                          onChange={handleCallbackChange}
-                          height={200}
-                        />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h6">
-                          Cancel Action Callback
-                        </Typography>
-                        <Typography variant="body2">
-                          Call function with visitor presses the cancel button.
-                        </Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h5">cbCloseAction</Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h5">cbOnInit</Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h5">cbOnLoad</Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h5">cbOnClick</Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
-
-                      <Stack>
-                        <Typography variant="h5">cbOnModalClose</Typography>
-                        <CodeEditor value={""} onChange={handleConfigChange} />
-                      </Stack>
+                      <CallbackFnEditor
+                        field={confirmAction}
+                        formValues={formValues}
+                        handleChange={handleCallbackChange}
+                      />
+                      <CallbackFnEditor
+                        field={cancelAction}
+                        formValues={formValues}
+                        handleChange={handleCallbackChange}
+                      />
+                      <CallbackFnEditor
+                        field={closeAction}
+                        formValues={formValues}
+                        handleChange={handleCallbackChange}
+                      />
+                      <CallbackFnEditor
+                        field={onInit}
+                        formValues={formValues}
+                        handleChange={handleCallbackChange}
+                      />
+                      <CallbackFnEditor
+                        field={onLoad}
+                        formValues={formValues}
+                        handleChange={handleCallbackChange}
+                      />
                     </Stack>
                   </TabPanel>
 

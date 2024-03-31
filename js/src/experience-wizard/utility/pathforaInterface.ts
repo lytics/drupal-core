@@ -84,9 +84,7 @@ export class PathforaHandler {
 
   // deserialize a json object into a javascript object
   // take specific care for potential callback functions
-  deserializeExperience(experienceJson: any): any {
-    const experience = JSON.parse(experienceJson);
-
+  deserializeExperience(experience: any): any {
     // Helper function to safely create function from string
     const createFunction = (str: string) => {
       try {
