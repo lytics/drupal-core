@@ -1,23 +1,6 @@
-// import { FC } from "react";
-
-// type HelloProps = {
-//   name: string;
-// };
-
-// const HelloApp: FC<HelloProps> = ({ name }) => {
-//   return <h1>Hello, {name}!</h1>;
-// };
-
-// export default HelloApp;
-
 import React from "react";
 import { Box } from "@mui/material";
-import ExperienceWizard from "./src/experience-wizard/mainForm";
-import { DrupalSettings } from "./types/drupalTypes";
-
-// Declare Drupal and drupalSettings
-declare const Drupal: any;
-declare const drupalSettings: DrupalSettings;
+import ExperienceWizard from "./components/experienceWizard";
 
 type HelloProps = {
   accountid: string;
@@ -49,8 +32,3 @@ const HelloWorld: React.FC<HelloProps> = ({
 };
 
 export default HelloWorld;
-
-// ReactDOM.render(
-//   <HelloWorld />,
-//   document.getElementById("experience-wizard-wrapper")
-// );

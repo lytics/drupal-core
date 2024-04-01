@@ -36,7 +36,7 @@ export const PositionSection: React.FC<PositionSectionProps> = ({
   return (
     <NumberedSection
       inputSpaceVertical={spacing}
-      number={3}
+      number={4}
       headline={"Where and how would you like your experience to appear?"}
     >
       <SelectInput

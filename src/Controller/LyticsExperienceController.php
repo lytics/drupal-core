@@ -20,6 +20,7 @@ class LyticsExperienceController extends ControllerBase
     $headers = [
       'title' => $this->t('Title'),
       'description' => $this->t('Description'),
+      'status' => $this->t('Status'),
       'edit' => $this->t('Edit'),
     ];
 
@@ -29,6 +30,7 @@ class LyticsExperienceController extends ControllerBase
       $rows[] = [
         'title' => $experience->getTitle(),
         'description' => $experience->getDescription(),
+        'status' => $experience->getStatus(),
         'edit' => [
           'data' => [
             '#type' => 'link',

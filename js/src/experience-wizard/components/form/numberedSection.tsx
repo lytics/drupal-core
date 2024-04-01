@@ -7,9 +7,10 @@ export interface NumberedSectionProps {
   headline: string;
   description?: string;
   children: React.ReactNode;
+  sx?: any;
 }
 
-export const StepHeader = ({ number, label }) => {
+export const StepHeader = ({ number, label, description = "" }) => {
   return (
     <Stack direction="row" spacing={2} alignItems="center" pb={2}>
       <Avatar
@@ -21,9 +22,14 @@ export const StepHeader = ({ number, label }) => {
       >
         {number}
       </Avatar>
-      <Typography sx={{ fontSize: "16px", fontWeight: 600 }}>
+      <Typography sx={{ fontSize: "18px", fontWeight: 600 }}>
         {label}
       </Typography>
+      {description && (
+        <Typography sx={{ fontSize: "14px", color: "#666" }}>
+          {description}
+        </Typography>
+      )}
     </Stack>
   );
 };
@@ -34,16 +40,19 @@ export const NumberedSection: React.FC<NumberedSectionProps> = ({
   inputSpaceVertical,
   headline,
   number,
+  sx,
 }) => {
   return (
     <Stack
       direction="column"
-      spacing={inputSpaceVertical || 2}
+      spacing={inputSpaceVertical || 3}
       flex={1}
       bgcolor={"#F7F7F7"}
       p={5}
+      ml={1}
+      sx={sx}
     >
-      <StepHeader number={number} label={headline} />
+      <StepHeader number={number} label={headline} description={description} />
       {children}
     </Stack>
   );

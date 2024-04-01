@@ -94,6 +94,21 @@ class ExperienceManagerForm extends FormBase
       ],
     ];
 
+    $form['status'] = [
+      '#type' => 'hidden',
+      '#title' => $this->t('Status'),
+      '#options' => [
+        'draft' => $this->t('Draft'),
+        'review' => $this->t('Review'),
+        'published' => $this->t('Published'),
+        'paused' => $this->t('Paused'),
+      ],
+      '#attributes' => [
+        'id' => 'edit-status',
+      ],
+      '#default_value' => $lytics_experience ? $lytics_experience->getStatus() : 'draft',
+    ];
+
     $form['config'] = [
       '#type' => 'hidden',
       '#title' => $this->t('Configuration'),
@@ -108,30 +123,8 @@ class ExperienceManagerForm extends FormBase
       ],
     ];
 
-    // $form['experience_wizard'] = [
-    //   // '#markup' => '<div id="experience-wizard-wrapper"></div>',
-    //   '#markup' => '<experience-wizard-wrapper
-    //       account-id="' . $accountID . '"
-    //       access-token="' . $apitoken . '"
-    //       pathfora-config="' . $lytics_experience ? $lytics_experience->getConfiguration() : '' . '"
-    //     ></experience-wizard-wrapper>',
-    //   '#attached' => [
-    //     'library' => [
-    //       'lytics/lytics-experience-wizard',
-    //       'lytics/lytics-styles',
-    //     ],
-    //     'drupalSettings' => [
-    //       'lytics' => [
-    //         'account_id' => $accountID,
-    //         'access_token' => $apitoken,
-    //         'pathfora_config' => $lytics_experience ? $lytics_experience->getConfiguration() : '',
-    //       ]
-    //     ],
-    //   ],
-    // ];
-
     $form['experience_wizard'] = [
-      '#markup' => Markup::create('<todo-item accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '"></todo-item>'),
+      '#markup' => Markup::create('<lytics-experiencewiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '"></lytics-experiencewiz>'),
       '#attached' => [
         'library' => [
           'lytics/lytics-web-component',
@@ -181,6 +174,7 @@ class ExperienceManagerForm extends FormBase
     $entity->setTitle($values['title']);
     $entity->setDescription($values['description']);
     $entity->setConfiguration($values['config']);
+    $entity->setStatus($values['status']);
     $entity->save();
 
     // Use messenger service to display a success message.

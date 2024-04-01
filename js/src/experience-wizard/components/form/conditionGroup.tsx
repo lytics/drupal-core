@@ -13,14 +13,15 @@ export const ConditionGroup: React.FC<ConditionGroupProps> = ({
   label,
 }) => {
   return (
-    <Box flex={1} border={2} borderColor={"#DADADA"}>
+    <Box flex={1} border={1} borderColor={"#DADADA"} bgcolor={"#F1F1F1"}>
       <Box fontSize={"14px"}>
         <Box
-          display="inline-block"
           sx={{
             background: "linear-gradient(90deg, #D1C7F5 0%, #B9EDFC 129.79%)",
+            padding: "5px 10px",
+            display: "inline-block",
+            borderBottomRightRadius: 5,
           }}
-          p={"5px 10px"}
         >
           {label}
         </Box>

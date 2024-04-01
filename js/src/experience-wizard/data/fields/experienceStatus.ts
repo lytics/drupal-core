@@ -16,13 +16,18 @@ const OptionPublished: SelectOption = {
   value: "published",
 };
 
+const OptionPaused: SelectOption = {
+  label: "Paused",
+  value: "paused",
+};
+
 export const ExperienceStatus: Field = {
   id: "experienceStatus",
   label: "Status",
   // description: "Is this experience a draft or should it be published?",
   type: "array",
   method: "input",
-  options: [OptionDraft, OptionReview, OptionPublished],
+  options: [OptionDraft, OptionReview, OptionPublished, OptionPaused],
   required: true,
   hidden: false,
   render: "details.status",

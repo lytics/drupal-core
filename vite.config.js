@@ -160,9 +160,12 @@ export default defineConfig({
     outDir: outDir,
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, "js/main.ts"),
-        experienceWizard: path.resolve(__dirname, "js/experience-wizard.tsx"),
-        webCompoment: path.resolve(__dirname, "js/mycomponent.tsx"),
+        // main: path.resolve(__dirname, "js/main.ts"),
+        // experienceWizard: path.resolve(__dirname, "js/experience-wizard.tsx"),
+        experienceWizardWC: path.resolve(
+          __dirname,
+          "js/lytics-experience-wizard-wc.tsx"
+        ),
         inlineRecommendation: path.resolve(
           __dirname,
           "js/inline-recommendation.ts"

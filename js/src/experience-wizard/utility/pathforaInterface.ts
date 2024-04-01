@@ -23,18 +23,14 @@ export class PathforaHandler {
     });
   }
 
-  // serialize a javascript object into json
-  // take specific care for potential callback functions
   serializeExperience(experience: any): any {
     // confirmAction.callback
     if (
       experience.config.confirmAction &&
       experience.config.confirmAction.callback
     ) {
-      console.log("found callback");
       experience.config.confirmAction.callback =
         experience.config.confirmAction.callback.toString();
-      console.log("cb", experience.config.confirmAction.callback);
     }
 
     // cancelAction.callback
@@ -82,16 +78,13 @@ export class PathforaHandler {
     return experienceJson;
   }
 
-  // deserialize a json object into a javascript object
-  // take specific care for potential callback functions
   deserializeExperience(experience: any): any {
-    // Helper function to safely create function from string
     const createFunction = (str: string) => {
       try {
         return new Function(`return ${str}`)();
       } catch (error) {
         console.error("Error creating function:", error);
-        return null; // Return null if function creation fails
+        return null;
       }
     };
 
@@ -152,9 +145,13 @@ export class PathforaHandler {
 
   testExperience(experience): void {
     let config = experience.config;
+
     config.id = "test-experience";
 
-    console.log("config", config);
+    if (config?.displayConditions?.urlContains) {
+      config.displayConditions.urlContains = [];
+    }
+
     let module;
     switch (experience.details.type) {
       case "message":

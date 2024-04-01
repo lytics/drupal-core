@@ -25,7 +25,7 @@ lytics-experience-wizard:
 lytics-web-component:
   version: 1.0
   js:
-    js/webCompoment.js: { attributes: { type: "module", defer: true } }
+    js/experienceWizardWC.js: { attributes: { type: "module", defer: true } }
   dependencies:
     - core/drupal
     - core/drupalSettings

@@ -55,22 +55,24 @@ import {
   closeAction,
   onInit,
   onLoad,
-} from "./data/pfa-fields";
+  audience,
+  audienceWithOptions,
+} from "../data/pfa-fields";
 
-import { TextAreaInput } from "./components/form/textarea";
-import { TextInput } from "./components/form/input";
-import { SelectInput } from "./components/form/select";
-import { SectionHeader } from "./components/form/sectionHeader";
-import { CodeEditor } from "./components/form/codeEditor";
-import { MessagingSection } from "./components/messaging";
-import { TargetingSection } from "./components/targeting";
-import { PositionSection } from "./components/position";
-import { BrandingSection } from "./components/branding";
-import { DisplayRulesSection } from "./components/displayRules";
-import { PathforaHandler } from "./utility/pathforaInterface";
-import { CallbackFnEditor } from "./components/form/callbackFn";
+import { TextAreaInput } from "./form/textarea";
+import { TextInput } from "./form/input";
+import { SelectInput } from "./form/select";
+import { SectionHeader } from "./form/sectionHeader";
+import { CodeEditor } from "./form/codeEditor";
+import { MessagingSection } from "./messaging";
+import { TargetingSection } from "./targeting";
+import { PositionSection } from "./position";
+import { BrandingSection } from "./branding";
+import { DisplayRulesSection } from "./displayRules";
+import { PathforaHandler } from "../utility/pathforaInterface";
+import { CallbackFnEditor } from "./form/callbackFn";
 
-import { removeEmptyObjects, getValueByDotNotation } from "./utility/objects";
+import { removeEmptyObjects, getValueByDotNotation } from "../utility/objects";
 
 interface ExperienceWizardProps {
   accountid: string;
@@ -173,6 +175,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     closeAction,
     onInit,
     onLoad,
+    audience,
   ];
 
   useEffect(() => {
@@ -305,6 +308,11 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     ) as HTMLInputElement;
     descriptionElement.value = formValues[experienceDescription.id] as string;
 
+    const statusElement = document.getElementById(
+      "edit-status"
+    ) as HTMLInputElement;
+    statusElement.value = formValues[experienceStatus.id] as string;
+
     const configElement = document.getElementById(
       "edit-configuration"
     ) as HTMLInputElement;
@@ -369,34 +377,37 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   };
 
   const handleConfigChange = (value: string) => {
-    console.log("here");
     updateValuesFromConfig(value);
   };
 
   const renderCallbackFunction = (value: string) => {
     if (!value) {
-      return;
+      return false;
     }
     let callback;
     try {
       callback = Function('"use strict";return (' + value + ")")();
     } catch (error) {
-      console.error("Invalid function:", error);
+      console.warn("Invalid function:", error);
       return;
     }
     if (typeof callback !== "function") {
-      console.error("Invalid function:", callback, "is not a function");
+      console.warn("Invalid function:", callback, "is not a function");
       return;
     }
     return callback;
   };
 
   const handleCallbackChange = (field: Field, value: string) => {
-    console.log("inbound code", field.id, value);
     if (!value) {
       return;
     }
     const callbackFn = renderCallbackFunction(value);
+    if (!callbackFn) {
+      throw new Error("Callback function is not defined.");
+      return;
+    }
+
     const callbackFnString = callbackFn.toString();
     setFormValues((prevFormValues) => ({
       ...prevFormValues,
@@ -424,7 +435,6 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
         onClick={handlePathforaPreview}
         style={{
           position: "fixed",
-          // top: "50%",
           right: 20,
           bottom: 5,
           transform: "translateY(-50%)",
@@ -572,12 +582,12 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                   >
                     <Tab label="Pathfora" id={"advanced-tab-0"} />
                     <Tab label="Callbacks" id={"advanced-tab-2"} />
-                    <Tab label="CSS" id={"advanced-tab-1"} />
+                    {/* <Tab label="CSS" id={"advanced-tab-1"} /> */}
                   </Tabs>
 
                   {/* Pathfora Editor Tab */}
                   <TabPanel value={advancedEditorTabValue} index={0}>
-                    <Box>
+                    <Box pl={1}>
                       <CodeEditor
                         value={renderedConfig}
                         onChange={handleConfigChange}
@@ -587,27 +597,36 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
 
                   {/* Callback Function Editor Tab */}
                   <TabPanel value={advancedEditorTabValue} index={1}>
-                    <Stack spacing={3}>
-                      <CallbackFnEditor
-                        field={confirmAction}
-                        formValues={formValues}
-                        handleChange={handleCallbackChange}
-                      />
-                      <CallbackFnEditor
-                        field={cancelAction}
-                        formValues={formValues}
-                        handleChange={handleCallbackChange}
-                      />
-                      <CallbackFnEditor
-                        field={closeAction}
-                        formValues={formValues}
-                        handleChange={handleCallbackChange}
-                      />
-                      <CallbackFnEditor
-                        field={onInit}
-                        formValues={formValues}
-                        handleChange={handleCallbackChange}
-                      />
+                    <Stack spacing={3} pl={1}>
+                      <Stack direction={"row"} spacing={3}>
+                        <CallbackFnEditor
+                          field={confirmAction}
+                          formValues={formValues}
+                          handleChange={handleCallbackChange}
+                        />
+                        <CallbackFnEditor
+                          field={cancelAction}
+                          formValues={formValues}
+                          handleChange={handleCallbackChange}
+                        />
+                      </Stack>
+                      <Stack
+                        direction={"row"}
+                        spacing={3}
+                        flex={1}
+                        alignItems={"stretch"}
+                      >
+                        <CallbackFnEditor
+                          field={closeAction}
+                          formValues={formValues}
+                          handleChange={handleCallbackChange}
+                        />
+                        <CallbackFnEditor
+                          field={onInit}
+                          formValues={formValues}
+                          handleChange={handleCallbackChange}
+                        />
+                      </Stack>
                       <CallbackFnEditor
                         field={onLoad}
                         formValues={formValues}
@@ -617,11 +636,11 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                   </TabPanel>
 
                   {/* CSS Editor Tab */}
-                  <TabPanel value={advancedEditorTabValue} index={2}>
+                  {/* <TabPanel value={advancedEditorTabValue} index={2}>
                     <Box>
                       <CodeEditor value={""} onChange={handleConfigChange} />
                     </Box>
-                  </TabPanel>
+                  </TabPanel> */}
                 </Box>
               )}
               {editorTypeTabValue === 0 && (
@@ -672,6 +691,7 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                       formValues={formValues}
                       isFieldSet={isFieldSet}
                       handleChange={handleChange}
+                      apitoken={accesstoken}
                     />
                   </TabPanel>
 

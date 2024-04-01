@@ -78,17 +78,7 @@ export const DisplayRulesSection: React.FC<DisplayRulesSectionProps> = ({
           />
 
           {isFieldSet(displayConditions.id) && (
-            <Stack
-              mt={3}
-              p={0}
-              spacing={5}
-              sx={{
-                flex: 1,
-                // borderLeft: "5px solid #E0E0E0",
-                // borderRight: "5px solid #E0E0E0",
-                // backgroundColor: "#FFF",
-              }}
-            >
+            <Stack pt={2} spacing={3} flex={1}>
               {fieldValueContains(displayConditions.id, [
                 hideAfter.id,
                 pageVisits.id,
@@ -96,75 +86,82 @@ export const DisplayRulesSection: React.FC<DisplayRulesSectionProps> = ({
                 showDelay.id,
                 showOnExitIntent.id,
               ]) && (
-                <Stack spacing={spacing}>
+                <Stack spacing={2}>
                   <SectionHeader
                     variation="secondary"
-                    headline={"General engagement and delay based conditions."}
+                    headline={
+                      "Wait to show the experience for a period of time or until certain content has been consumed?"
+                    }
                     description={
-                      "Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed pulvinar sed enim ac maximus. Vivamus dui ligula, blandit vel est id, pellentesque dapibus tortor. Proin quis ullamcorper ex, tincidunt egestas orci."
+                      "Control when and how your experience is displayed based on visitor interactions and delays."
                     }
                   />
 
-                  <Stack spacing={spacing} direction={"column"}>
-                    <TextInput
-                      field={hideAfter}
-                      type="number"
-                      visible={fieldValueContains(
-                        displayConditions.id,
-                        hideAfter.id
-                      )}
-                      formValues={formValues}
-                      handleChange={handleChange}
-                      size="small"
-                    />
+                  <ConditionGroup
+                    spacing={spacing}
+                    label={"Interactions & Delays"}
+                  >
+                    <Stack spacing={spacing} direction={"column"}>
+                      <TextInput
+                        field={hideAfter}
+                        type="number"
+                        visible={fieldValueContains(
+                          displayConditions.id,
+                          hideAfter.id
+                        )}
+                        formValues={formValues}
+                        handleChange={handleChange}
+                        size="small"
+                      />
 
-                    <TextInput
-                      field={pageVisits}
-                      type="number"
-                      visible={fieldValueContains(
-                        displayConditions.id,
-                        pageVisits.id
-                      )}
-                      formValues={formValues}
-                      handleChange={handleChange}
-                      size="small"
-                    />
+                      <TextInput
+                        field={pageVisits}
+                        type="number"
+                        visible={fieldValueContains(
+                          displayConditions.id,
+                          pageVisits.id
+                        )}
+                        formValues={formValues}
+                        handleChange={handleChange}
+                        size="small"
+                      />
 
-                    <TextInput
-                      field={scrollPercentageToDisplay}
-                      type="number"
-                      visible={fieldValueContains(
-                        displayConditions.id,
-                        scrollPercentageToDisplay.id
-                      )}
-                      formValues={formValues}
-                      handleChange={handleChange}
-                      size="small"
-                    />
+                      <TextInput
+                        field={scrollPercentageToDisplay}
+                        type="number"
+                        visible={fieldValueContains(
+                          displayConditions.id,
+                          scrollPercentageToDisplay.id
+                        )}
+                        formValues={formValues}
+                        handleChange={handleChange}
+                        size="small"
+                      />
 
-                    <TextInput
-                      field={showDelay}
-                      type="number"
-                      visible={fieldValueContains(
-                        displayConditions.id,
-                        showDelay.id
-                      )}
-                      formValues={formValues}
-                      handleChange={handleChange}
-                      size="small"
-                    />
+                      <TextInput
+                        field={showDelay}
+                        type="number"
+                        visible={fieldValueContains(
+                          displayConditions.id,
+                          showDelay.id
+                        )}
+                        formValues={formValues}
+                        handleChange={handleChange}
+                        size="small"
+                      />
 
-                    <SelectInput
-                      field={showOnExitIntent}
-                      position="default"
-                      visible={fieldValueContains(
-                        displayConditions.id,
-                        showOnExitIntent.id
-                      )}
-                      formValues={formValues}
-                      handleChange={handleChange}
-                    />
-                  </Stack>
+                      <SelectInput
+                        field={showOnExitIntent}
+                        position="default"
+                        visible={fieldValueContains(
+                          displayConditions.id,
+                          showOnExitIntent.id
+                        )}
+                        formValues={formValues}
+                        handleChange={handleChange}
+                      />
+                    </Stack>
+                  </ConditionGroup>
                 </Stack>
               )}
 

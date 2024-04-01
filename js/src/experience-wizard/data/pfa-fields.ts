@@ -56,6 +56,7 @@ import { CancelAction } from "./fields/callbacks/cancelAction";
 import { CloseAction } from "./fields/callbacks/closeAction";
 import { OnInit } from "./fields/callbacks/onInit";
 import { OnLoad } from "./fields/callbacks/onLoad";
+import { Audience, AudienceWithOptions } from "./fields/audience";
 
 export interface Field {
   id: string;
@@ -139,10 +140,10 @@ export const cancelAction = CancelAction;
 export const closeAction = CloseAction;
 export const onInit = OnInit;
 export const onLoad = OnLoad;
+export const audience = Audience;
+export const audienceWithOptions = AudienceWithOptions;
 
 // form schema builder
-// Post MVP
-// callbacks
 // content recommendations
 // display conditions
 //   showOnInit
