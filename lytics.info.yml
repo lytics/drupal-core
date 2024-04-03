@@ -1,6 +1,6 @@
 name: "Lytics"
 type: module
-description: "Install, configure, and elevate experiences with the Lytics Experience Engine."
+description: "Install, configure, and elevate experiences with the Lytics Personalization Engine."
 package: Custom
 base theme: false
 core_version_requirement: ^10

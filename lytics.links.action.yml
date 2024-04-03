@@ -1,5 +1,5 @@
-entity.lytics_experience_set.add_form:
-  route_name: lytics.manage_web_experiences.add
-  title: "Add Web Experience"
+entity.lytics_widget_set.add_form:
+  route_name: lytics.manage_web_widgets.add
+  title: "Add Widget"
   appears_on:
-    - lytics.manage_web_experiences
+    - lytics.manage_web_widgets

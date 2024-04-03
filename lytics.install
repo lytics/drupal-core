@@ -8,31 +8,31 @@ use Drupal\Core\Database\Schema\Schema;
  */
 function lytics_schema()
 {
-  $schema['lytics_experience'] = [
-    'description' => 'The base table for Lytics experiences.',
+  $schema['lytics_widget'] = [
+    'description' => 'The base table for Lytics Widgets.',
     'fields' => [
       'id' => [
         'type' => 'serial',
         'not null' => TRUE,
-        'description' => 'Primary Key: Unique experience ID.',
+        'description' => 'Primary Key: Unique Widget ID.',
       ],
       'title' => [
         'type' => 'varchar',
         'length' => 255,
-        'description' => 'Experience title.',
+        'description' => 'Widget title.',
       ],
       'description' => [
         'type' => 'text',
-        'description' => 'Experience description.',
+        'description' => 'Widget description.',
       ],
       'config' => [
         'type' => 'text',
-        'description' => 'Experience configuration.',
+        'description' => 'Widget configuration.',
       ],
       'status' => [
         'type' => 'varchar',
         'length' => 255,
-        'description' => 'Experience status.',
+        'description' => 'Widget status.',
       ],
     ],
     'primary key' => ['id'],

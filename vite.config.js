@@ -161,9 +161,9 @@ export default defineConfig({
     rollupOptions: {
       input: {
         pathforaHelper: path.resolve(__dirname, "js/lytics-pathfora-helper.ts"),
-        experienceWizardWC: path.resolve(
+        widgetWizardWC: path.resolve(
           __dirname,
-          "js/lytics-experience-wizard-wc.tsx"
+          "js/lytics-widget-wizard-wc.tsx"
         ),
         inlineRecommendation: path.resolve(
           __dirname,

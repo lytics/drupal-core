@@ -12,16 +12,16 @@ lytics.admin_settings:
   route_name: lytics.settings_form
   weight: 100
 
-lytics.experiences_overview:
-  title: "Lytics Experiences"
-  description: "Administer Lytics Experiences."
+lytics.widgets_overview:
+  title: "Lytics Personalization Engine"
+  description: "Administer Lytics widgets and other personalization related features."
   route_name: system.admin_structure_lytics
   parent: system.admin_structure
   weight: 98
 
-entity.lytics_experience_set.collection:
-  title: "Manage Web Experiences"
-  route_name: lytics.manage_web_experiences
-  description: "List all configured Experiences."
-  parent: lytics.experiences_overview
+entity.lytics_widget_set.collection:
+  title: "Manage Widgets"
+  route_name: lytics.manage_web_widgets
+  description: "Create and manage your Lytics powered widgets. Present targeted messages, capture leads, and more."
+  parent: lytics.widgets_overview
   weight: 99

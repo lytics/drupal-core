@@ -1,15 +1,8 @@
-lytics-js:
-  version: 1.0
-  js:
-    js/main.js: {}
-  dependencies:
-    - core/drupal
-    - core/drupalSettings
-
 lytics-inline-recommendation:
   version: 1.0
   js:
-    js/inlineRecommendation.js: { attributes: { type: "module", defer: true } }
+    js/inlineRecommendation.js:
+      { attributes: { id: "lyticsrecommendjs", type: "module", defer: true } }
   dependencies:
     - core/drupal
     - core/drupalSettings
@@ -17,7 +10,8 @@ lytics-inline-recommendation:
 lytics-web-component:
   version: 1.0
   js:
-    js/experienceWizardWC.js: { attributes: { type: "module", defer: true } }
+    js/widgetWizardWC.js:
+      { attributes: { id: "lyticswizardjs", type: "module", defer: true } }
   dependencies:
     - core/drupal
     - core/drupalSettings
@@ -25,7 +19,11 @@ lytics-web-component:
 lytics-pathfora-helper:
   version: 1.0
   js:
-    js/pathforaHelper.js: { attributes: { type: "module", defer: true } }
+    js/pathforaHelper.js:
+      {
+        attributes:
+          { id: "lyticspathforahelperjs", type: "module", defer: true },
+      }
 
 lytics-styles:
   version: 1.0

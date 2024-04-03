@@ -9,5 +9,5 @@
     "moduleResolution": "node",
     "jsx": "react"
   },
-  "include": ["js/**/*.ts", "js/src/experience-wizard/experience-wizard.tsx"]
+  "include": ["js/**/*.ts", "js/src/widget-wizard/widget-wizard.tsx"]
 }

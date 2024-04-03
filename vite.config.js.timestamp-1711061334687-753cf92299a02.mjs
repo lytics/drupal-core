@@ -159,10 +159,9 @@ var vite_config_default = defineConfig({
     outDir,
     rollupOptions: {
       input: {
-        main: path.resolve(__vite_injected_original_dirname, "js/main.ts"),
-        experienceWizard: path.resolve(
+        widgetWizard: path.resolve(
           __vite_injected_original_dirname,
-          "js/experience-wizard.tsx"
+          "js/widget-wizard.tsx"
         ),
         inlineRecommendation: path.resolve(
           __vite_injected_original_dirname,
