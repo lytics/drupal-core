@@ -4,7 +4,7 @@ export const OnInit: Field = {
   id: "onInit",
   label: "Trigger Callback on Initialization",
   description:
-    "Trigger a callback function when experience is first initialized.",
+    "The following function will be called when the experience is initialized (before it is shown).",
   type: "function",
   method: "code",
   required: false,

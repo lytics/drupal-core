@@ -16,12 +16,8 @@ const HelloWorld: React.FC<HelloProps> = ({
   // url decode the pathfora config
   pathforaconfig = atob(pathforaconfig);
 
-  console.log("accountid: ", accountid);
-  console.log("accesstoken: ", accesstoken);
-  console.log("pathforaconfig: ", pathforaconfig);
-
   return (
-    <Box p={0} bgcolor="#FFF">
+    <Box p={0} mb={2} bgcolor="#FFF">
       <ExperienceWizard
         accountid={accountid || ""}
         accesstoken={accesstoken || ""}

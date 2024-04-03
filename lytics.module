@@ -1,5 +1,9 @@
 <?php
 
+use Drupal\lytics\Entity\LyticsExperience;
+use Drupal\Core\Render\Markup;
+
+
 /**
  * Implements hook_page_attachments_alter().
  */
@@ -41,7 +45,64 @@ function lytics_page_attachments(array &$attachments)
       // Re-encode the array back to a JSON string
       $modifiedTagConfigJson = json_encode($tagConfigArray);
 
-      // Pass the modified JSON string to the Twig template
+      // Render any published Lytics experiences
+      $experiences = LyticsExperience::loadMultiple();
+
+      function convertJsonToJs($experience)
+      {
+        $rawConfig = $experience->getConfiguration();
+        $cfgObj = json_decode($rawConfig);
+        $details = $cfgObj->details;
+        $payload = $cfgObj->config;
+
+        // generate output
+        $variable = '_pfacfg_' . $payload->id;
+        $output = 'var ' . $variable . ' = {};' . "\n";;
+
+        foreach ($payload as $key => $value) {
+          if (is_string($value)) {
+            if ($key === "onInit" || $key === "onLoad") {
+              if ($value !== "") {
+                $output .= $variable . '.' . $key . ' = ' . $value . ';' . "\n";
+              }
+            } else {
+              $output .= $variable . '.' . $key . ' = "' . $value . '";' . "\n";;
+            }
+          } else {
+            if ($key === "confirmAction" || $key === "cancelAction" || $key === "closeAction") {
+              if ($value->callback !== "") {
+                $output .= $variable . '.' . $key . ' = {
+                  "name": "' . $value->name . '",
+                  "callback": ' . $value->callback . '
+                }' . "\n";
+              }
+            } else {
+              $output .= $variable . '.' . $key . ' = ' . json_encode($value) . ';' . "\n";
+            }
+          }
+        }
+
+        $output .= '__ly_modules.push({
+          "segment": "' . $details->audience . '",
+          "widget": new pathfora.Message(_pfacfg_' . $payload->id . ')
+        });' . "\n";;
+
+        return $output;
+      }
+
+      $outputJS = 'var __ly_modules = [];';
+      foreach ($experiences as $experience) {
+        // if experience is not published then skip
+        $status = $experience->getStatus();
+        if ($status !== 'published') {
+          continue;
+        }
+
+        $js = convertJsonToJs($experience);
+        $outputJS .= $js;
+      }
+
+      // Render the actual Lytics JavaScript SDK
       $attachments['#attached']['html_head'][] = [
         [
           '#type' => 'inline_template',
@@ -49,6 +110,34 @@ function lytics_page_attachments(array &$attachments)
           '#context' => ['config' => $modifiedTagConfigJson],
         ],
         'lytics_install',
+      ];
+
+      $attachments['#attached']['html_head'][] = [
+        [
+          '#type' => 'inline_template',
+          '#template' => '
+            <script>
+              var __ly_evaluate_widgets = function(entity){
+                var segmentMembership = entity?.data?.user?.segments || []; 
+                
+                ' . $outputJS . '
+                
+                __ly_render_widgets = [];
+                __ly_modules.forEach(function(module){
+                  if(segmentMembership.includes(module.segment) || module.segment === ""){
+                    __ly_render_widgets.push(module.widget);
+                  }
+                });
+                pathfora.initializeWidgets(__ly_render_widgets);
+              };
+              
+              jstag.on("pathfora.publish.done", function(){
+                jstag.call("entityReady", __ly_evaluate_widgets);
+              });
+            </script>
+          ',
+        ],
+        'lytics_hello_world',
       ];
     } else {
       Drupal::logger('lytics')->notice('Lytics tag is disabled.');
@@ -105,13 +194,10 @@ function lytics_theme()
         'config' => NULL,
       ],
     ],
+    'lytics_experiences' => [
+      'variables' => [
+        'config' => NULL,
+      ],
+    ],
   ];
-}
-
-/**
- * Preprocess function for todo_item theme.
- */
-function template_preprocess_todo_item(&$variables)
-{
-  $variables['content'] = '<todo-item>' . $variables['content'] . '</todo-item>';
 }

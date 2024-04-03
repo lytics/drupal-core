@@ -4,7 +4,7 @@ export const CloseAction: Field = {
   id: "closeAction",
   label: "Trigger Callback on Close",
   description:
-    "Trigger a callback function when the user closes the experience by clicking the x button in the top right corner of the experience.",
+    "The following function will be called when the user clicks the close button.",
   type: "function",
   method: "code",
   required: false,

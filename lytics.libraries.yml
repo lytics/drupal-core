@@ -9,15 +9,7 @@ lytics-js:
 lytics-inline-recommendation:
   version: 1.0
   js:
-    js/inlineRecommendation.js: {}
-  dependencies:
-    - core/drupal
-    - core/drupalSettings
-
-lytics-experience-wizard:
-  version: 1.0
-  js:
-    js/experienceWizard.js: {}
+    js/inlineRecommendation.js: { attributes: { type: "module", defer: true } }
   dependencies:
     - core/drupal
     - core/drupalSettings
@@ -29,6 +21,11 @@ lytics-web-component:
   dependencies:
     - core/drupal
     - core/drupalSettings
+
+lytics-pathfora-helper:
+  version: 1.0
+  js:
+    js/pathforaHelper.js: { attributes: { type: "module", defer: true } }
 
 lytics-styles:
   version: 1.0

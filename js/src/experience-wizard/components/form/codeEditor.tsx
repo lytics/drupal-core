@@ -19,7 +19,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
   const [isDirty, setIsDirty] = React.useState(false);
   const [showSaveAlert, setShowSaveAlert] = React.useState(false);
   const [showErrorAlert, setShowErrorAlert] = React.useState(false);
-  const [progressColor, setProgressColor] = React.useState("blue");
+  const [progressColor, setProgressColor] = React.useState("success");
   const [timer, setTimer] = useState<NodeJS.Timeout | null>(null);
 
   useEffect(() => {
@@ -37,7 +37,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
     const newTimer = setTimeout(() => {
       if (onChange) {
         try {
-          setProgressColor("blue");
+          setProgressColor("success");
           onChange(val);
           setShowSaveAlert(true);
           setIsDirty(false);
@@ -45,7 +45,7 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
             setShowSaveAlert(false);
           }, 1000);
         } catch (error) {
-          setProgressColor("red");
+          setProgressColor("error");
           setShowErrorAlert(true);
           setIsDirty(true);
           const newTimer2 = setTimeout(() => {
@@ -70,11 +70,9 @@ export const CodeEditor: React.FC<CodeEditorProps> = ({
       {isDirty && (
         <Box width={"100%"}>
           <LinearProgress
+            color={progressColor === "success" ? "success" : "error"}
             sx={{
               height: "10px",
-              "& .MuiLinearProgress-bar": {
-                backgroundColor: progressColor,
-              },
             }}
           />
         </Box>

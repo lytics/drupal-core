@@ -56,7 +56,6 @@ import {
   onInit,
   onLoad,
   audience,
-  audienceWithOptions,
 } from "../data/pfa-fields";
 
 import { TextAreaInput } from "./form/textarea";
@@ -178,17 +177,11 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
     audience,
   ];
 
-  useEffect(() => {
-    // console.log("accountid", accountid);
-    // console.log("accesstoken", accesstoken);
-    // console.log("pathforaconfig", pathforaconfig);
-  }, []);
-
   // initalize the pathfora handler
   useEffect(() => {
     const pathforaHandler = async () => {
       try {
-        const handler = new PathforaHandler();
+        const handler = new PathforaHandler(true);
         await new Promise((resolve) => setTimeout(resolve, 1000)); // Adjust the delay as needed
         setPathfora(handler);
       } catch (error) {
@@ -220,20 +213,29 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   const handlePathforaPreview = () => {
     let config = JSON.parse(renderedConfig);
     const experience = pathfora?.deserializeExperience(config);
-    experience;
     pathfora?.testExperience(experience);
   };
 
   const updateValuesFromConfig = (config: string) => {
     if (!config) {
-      return;
+      config = JSON.stringify({
+        details: {
+          status: "draft",
+        },
+      });
     }
     const inboundPathforaConfig = JSON.parse(config);
 
     // handle basic fields
     fields.forEach((field) => {
       const { id, render } = field;
-      const value = getValueByDotNotation(inboundPathforaConfig, render);
+      let value = getValueByDotNotation(inboundPathforaConfig, render);
+
+      // if we have no status set it to draft
+      if (id === experienceStatus.id && !value) {
+        value = "draft";
+      }
+
       setFormValues((prevState) => ({
         ...prevState,
         [id]: value,
@@ -399,16 +401,18 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   };
 
   const handleCallbackChange = (field: Field, value: string) => {
-    if (!value) {
-      return;
-    }
-    const callbackFn = renderCallbackFunction(value);
-    if (!callbackFn) {
-      throw new Error("Callback function is not defined.");
-      return;
+    let callbackFnString = "";
+
+    if (value) {
+      const callbackFn = renderCallbackFunction(value);
+      if (!callbackFn) {
+        throw new Error("Callback function is not defined.");
+        return;
+      }
+
+      callbackFnString = callbackFn.toString();
     }
 
-    const callbackFnString = callbackFn.toString();
     setFormValues((prevFormValues) => ({
       ...prevFormValues,
       [field.id]: callbackFnString,
@@ -416,32 +420,30 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
   };
 
   const handleSubmit = (event: React.FormEvent<HTMLFormElement>): void => {
-    // event.preventDefault();
-    // const formData: { [key: string]: string } = {};
-    // PFAFields.forEach((field) => {
-    //   const inputElement = document.getElementById(
-    //     field.id
-    //   ) as HTMLInputElement;
-    //   formData[field.id] = inputElement.value;
-    // });
-    // console.log(JSON.stringify(formData, null, 2));
+    // no op for now
   };
 
   return (
     <form onSubmit={handleSubmit}>
       <Button
         variant="contained"
-        color="primary"
+        color="info"
         onClick={handlePathforaPreview}
         style={{
           position: "fixed",
-          right: 20,
-          bottom: 5,
-          transform: "translateY(-50%)",
+          right: 13,
+          top: "75%",
+          transform: "translateX(50%) rotate(-90deg)",
+          borderRadius: "10px 10px 0 0",
           zIndex: 1200,
+          padding: "10px 25px",
+          boxShadow: "0px 4px 6px rgba(0, 0, 0, 0.1)",
+          fontSize: "12px",
+          letterSpacing: "1.5px",
+          fontWeight: 400,
         }}
       >
-        Preview Experience
+        Test Experience
       </Button>
 
       <Stack spacing={3}>
@@ -450,10 +452,10 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
           <SectionHeader
             headline={"Details"}
             description={
-              "Manage the top level details for your experience is displayed and accessed by site admins."
+              "Manage the internal facing details and status of your experience."
             }
           />
-          <Stack direction={"row"} spacing={10}>
+          <Stack direction={"row"} spacing={5}>
             <Stack direction="column" spacing={inputSpaceVert} flex={1}>
               <Stack direction="row" spacing={inputSpaceVert} flex={1}>
                 <Box flex={1}>
@@ -495,19 +497,29 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                 handleChange={handleChange}
               />
             </Stack>
-            <Stack direction="column" spacing={2}>
+            <Stack
+              direction="column"
+              spacing={0}
+              minWidth={200}
+              borderRadius={2}
+              overflow={"hidden"}
+            >
               <Box
-                p={5}
+                width={"100%"}
                 sx={{
-                  minWidth: "200px",
                   background:
-                    "linear-gradient(87.28deg, rgba(209, 199, 245, 0.4) -4.23%, rgba(185, 237, 252, 0.4) 127.49%)",
-                  borderRadius: "5px",
+                    "linear-gradient(180deg, #165A96 0%, #267BC6 112.6%)",
                 }}
               >
+                <Typography textAlign={"center"} p={1} color={"#FFF"}>
+                  Experience Status
+                </Typography>
+              </Box>
+              <Box bgcolor={"#E9E8EE"} p={2} sx={{ flexGrow: 1 }}>
                 <SelectInput
                   field={experienceStatus}
                   position={"default"}
+                  hidelabel={true}
                   visible={
                     formFieldVisibility[experienceStatus.id] ||
                     !experienceStatus.hidden
@@ -580,23 +592,13 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                       },
                     }}
                   >
-                    <Tab label="Pathfora" id={"advanced-tab-0"} />
-                    <Tab label="Callbacks" id={"advanced-tab-2"} />
+                    <Tab label="Callbacks" id={"advanced-tab-0"} />
+                    <Tab label="Pathfora" id={"advanced-tab-1"} />
                     {/* <Tab label="CSS" id={"advanced-tab-1"} /> */}
                   </Tabs>
 
-                  {/* Pathfora Editor Tab */}
-                  <TabPanel value={advancedEditorTabValue} index={0}>
-                    <Box pl={1}>
-                      <CodeEditor
-                        value={renderedConfig}
-                        onChange={handleConfigChange}
-                      />
-                    </Box>
-                  </TabPanel>
-
                   {/* Callback Function Editor Tab */}
-                  <TabPanel value={advancedEditorTabValue} index={1}>
+                  <TabPanel value={advancedEditorTabValue} index={0}>
                     <Stack spacing={3} pl={1}>
                       <Stack direction={"row"} spacing={3}>
                         <CallbackFnEditor
@@ -633,6 +635,16 @@ const ExperienceWizard: React.FC<ExperienceWizardProps> = ({
                         handleChange={handleCallbackChange}
                       />
                     </Stack>
+                  </TabPanel>
+
+                  {/* Pathfora Editor Tab */}
+                  <TabPanel value={advancedEditorTabValue} index={1}>
+                    <Box pl={1}>
+                      <CodeEditor
+                        value={renderedConfig}
+                        onChange={handleConfigChange}
+                      />
+                    </Box>
                   </TabPanel>
 
                   {/* CSS Editor Tab */}

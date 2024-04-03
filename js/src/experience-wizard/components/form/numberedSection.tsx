@@ -16,7 +16,7 @@ export const StepHeader = ({ number, label, description = "" }) => {
       <Avatar
         sx={{
           background:
-            "linear-gradient(114.71deg, #8610D3 35.06%, #BE32D5 88.83%)",
+            "linear-gradient(114.71deg, #267BC6 35.06%, #5FA8E9 88.83%)",
           color: "#FFF",
         }}
       >

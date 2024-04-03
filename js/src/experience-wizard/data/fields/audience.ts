@@ -1,7 +1,6 @@
 import { Field, SelectOption } from "../pfa-fields";
 
 const getAvailableAudiences = (apitoken: string): Promise<SelectOption[]> => {
-  console.log("Fetching available audiences", apitoken);
   return fetch(
     "https://api.lytics.io/v2/segment?table=user&valid=true&kind=segment",
     {
@@ -19,7 +18,6 @@ const getAvailableAudiences = (apitoken: string): Promise<SelectOption[]> => {
       return response.json();
     })
     .then((data) => {
-      console.log(data);
       const segs = data.data;
       if (!Array.isArray(segs)) {
         console.error("Unexpected response format");
@@ -30,7 +28,7 @@ const getAvailableAudiences = (apitoken: string): Promise<SelectOption[]> => {
       );
       const options: SelectOption[] = publicSegments.map((segment: any) => ({
         label: segment.name,
-        value: segment.name,
+        value: segment.slug_name,
         type: "string",
       }));
 

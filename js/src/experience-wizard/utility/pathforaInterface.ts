@@ -1,19 +1,21 @@
 export class PathforaHandler {
   private client: any;
 
-  constructor() {
-    console.log("Adding Pathfora");
-    this.loadPathforaLibrary("https://c.lytics.io/static/pathfora.min.js")
-      .then(() => {
-        this.client = (window as any).pathfora;
-        console.log("Pathfora loaded successfully");
-      })
-      .catch((error) => {
-        console.error("Error loading Pathfora script:", error);
-      });
+  constructor(loadPathforaLibrary = false) {
+    if (loadPathforaLibrary) {
+      console.log("Adding Pathfora");
+      this.loadPathforaLibrary("https://c.lytics.io/static/pathfora.min.js")
+        .then(() => {
+          this.client = (window as any).pathfora;
+          console.log("Pathfora loaded successfully");
+        })
+        .catch((error) => {
+          console.error("Error loading Pathfora script:", error);
+        });
+    }
   }
 
-  private loadPathforaLibrary(url: string): Promise<void> {
+  loadPathforaLibrary(url: string): Promise<void> {
     return new Promise((resolve, reject) => {
       const script = document.createElement("script");
       script.src = url;
@@ -79,6 +81,11 @@ export class PathforaHandler {
   }
 
   deserializeExperience(experience: any): any {
+    // if the experience is a string (json), parse it
+    if (typeof experience === "string") {
+      experience = JSON.parse(experience);
+    }
+
     const createFunction = (str: string) => {
       try {
         return new Function(`return ${str}`)();
@@ -89,52 +96,43 @@ export class PathforaHandler {
     };
 
     // confirmAction.callback
-    if (
-      experience.config.confirmAction &&
-      experience.config.confirmAction.callback
-    ) {
+    if (experience?.config?.confirmAction?.callback) {
       experience.config.confirmAction.callback = createFunction(
         experience.config.confirmAction.callback
       );
     }
 
     // cancelAction.callback
-    if (
-      experience.config.cancelAction &&
-      experience.config.cancelAction.callback
-    ) {
+    if (experience?.config?.cancelAction?.callback) {
       experience.config.cancelAction.callback = createFunction(
         experience.config.cancelAction.callback
       );
     }
 
     // closeAction.callback
-    if (
-      experience.config.closeAction &&
-      experience.config.closeAction.callback
-    ) {
+    if (experience?.config?.closeAction?.callback) {
       experience.config.closeAction.callback = createFunction(
         experience.config.closeAction.callback
       );
     }
 
     // onInit
-    if (experience.config.onInit) {
+    if (experience?.config?.onInit) {
       experience.config.onInit = createFunction(experience.config.onInit);
     }
 
     // onLoad
-    if (experience.config.onLoad) {
+    if (experience?.config?.onLoad) {
       experience.config.onLoad = createFunction(experience.config.onLoad);
     }
 
     // onClick
-    if (experience.config.onClick) {
+    if (experience?.config?.onClick) {
       experience.config.onClick = createFunction(experience.config.onClick);
     }
 
     // onModalClose
-    if (experience.config.onModalClose) {
+    if (experience?.config?.onModalClose) {
       experience.config.onModalClose = createFunction(
         experience.config.onModalClose
       );

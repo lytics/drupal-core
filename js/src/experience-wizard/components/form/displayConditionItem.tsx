@@ -8,10 +8,6 @@ export interface DisplayConditionItemProps {
 export const DisplayConditionItem: React.FC<DisplayConditionItemProps> = ({
   children,
 }) => {
-  useEffect(() => {
-    console.log("DisplayConditionItemProps", children.length);
-  }, [children]);
-
   return (
     <Stack
       mt={3}

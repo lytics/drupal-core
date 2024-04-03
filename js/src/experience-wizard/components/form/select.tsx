@@ -13,30 +13,30 @@ export interface SelectInputProps {
   field: Field;
   visible: boolean;
   position: string;
+  hidelabel?: boolean;
   formValues: { [key: string]: string };
   handleChange: (id: string, value: string) => void;
 }
 
-export const SelectInput: React.FC<SelectInputProps> = (selectInputProps) => {
-  const { field, formValues, handleChange, position, visible } =
-    selectInputProps;
-
-  const renderValue = (selected: string) => {
-    if (!selected) {
-      return <em>Placeholder</em>;
-    }
-    return selected;
-  };
-
+export const SelectInput: React.FC<SelectInputProps> = ({
+  field,
+  formValues,
+  handleChange,
+  hidelabel = false,
+  position,
+  visible,
+}) => {
   return (
     <>
       {visible && (
         <FormControl fullWidth>
-          <InputLabel id={`${field.id}-label`}>{field.label}</InputLabel>
+          {!hidelabel && (
+            <InputLabel id={`${field.id}-label`}>{field.label}</InputLabel>
+          )}
           <Select
             labelId={`${field.id}-label`}
             id={field.id}
-            label={field.label}
+            label={!hidelabel ? field.label : ""}
             value={formValues[field.id] || ""}
             onChange={(e) => handleChange(field.id, e.target.value as string)}
             required={field.required}
@@ -63,13 +63,16 @@ export const SelectInput: React.FC<SelectInputProps> = (selectInputProps) => {
               </MenuItem>
             ))}
           </Select>
-          <FormHelperText
-            sx={{
-              ...helperTextStyles,
-            }}
-          >
-            {field.description || undefined}
-          </FormHelperText>
+
+          {field.description && (
+            <FormHelperText
+              sx={{
+                ...helperTextStyles,
+              }}
+            >
+              {field.description}
+            </FormHelperText>
+          )}
         </FormControl>
       )}
     </>

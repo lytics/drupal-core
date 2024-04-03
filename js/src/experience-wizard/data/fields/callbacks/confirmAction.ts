@@ -4,7 +4,7 @@ export const ConfirmAction: Field = {
   id: "confirmAction",
   label: "Trigger Callback on Confirm",
   description:
-    "Trigger a callback function when the user converts on the experience by clicking the confirm button.",
+    "The following function will be called when the user clicks the confirm button.",
   type: "function",
   method: "code",
   required: false,

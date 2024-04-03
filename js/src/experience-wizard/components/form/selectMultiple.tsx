@@ -45,7 +45,6 @@ export const SelectMultipleInput: React.FC<SelectMultipleInputProps> = (
       target: { value },
     } = event;
 
-    console.log("value", value);
     const stringValue = typeof value === "string" ? value : value.join(",");
     handleChange(field.id, stringValue);
   };

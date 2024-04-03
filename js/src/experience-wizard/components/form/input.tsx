@@ -26,10 +26,6 @@ export const TextInput: React.FC<TextInputProps> = (textInputProps) => {
     type,
   } = textInputProps;
 
-  if (visible) {
-    // console.log("field", field.id, visible);
-  }
-
   const handleInputChange = (fieldId, value) => {
     let cleansedValue = value;
 

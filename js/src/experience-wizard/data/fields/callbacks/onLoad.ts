@@ -3,7 +3,8 @@ import { Field } from "../../pfa-fields";
 export const OnLoad: Field = {
   id: "onLoad",
   label: "Trigger Callback on Load",
-  description: "Trigger a callback function when experience is first loaded.",
+  description:
+    "The following function will be called when the experience loads (is shown).",
   type: "function",
   method: "code",
   required: false,

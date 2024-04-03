@@ -9,6 +9,7 @@ use Drupal\lytics\Entity\LyticsExperience;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Drupal\Component\Serialization\Json;
 use Drupal\Core\Render\Markup;
+use Drupal\Core\Cache\Cache;
 
 
 class ExperienceManagerForm extends FormBase
@@ -51,6 +52,31 @@ class ExperienceManagerForm extends FormBase
   }
 
   /**
+   * Form submission handler for the delete button.
+   */
+  public function deleteExperience(array &$form, FormStateInterface $form_state)
+  {
+    $values = $form_state->getValues();
+    $id = $values['id'];
+
+    // Load the LyticsExperience entity.
+    $experience = LyticsExperience::load($id);
+
+    if ($experience) {
+      // Delete the entity.
+      $experience->delete();
+      // Show a success message.
+      $this->messenger->addMessage($this->t('Experience deleted successfully.'));
+    } else {
+      // Show an error message if the entity doesn't exist.
+      $this->messenger->addError($this->t('Unable to delete the experience. It may not exist.'));
+    }
+
+    // Redirect to a desired page.
+    $form_state->setRedirect('lytics.manage_web_experiences');
+  }
+
+  /**
    * {@inheritdoc}
    */
   public function buildForm(array $form, FormStateInterface $form_state, LyticsExperience $lytics_experience = NULL)
@@ -60,14 +86,6 @@ class ExperienceManagerForm extends FormBase
     $apitoken = $config->get('apitoken');
     $config = $lytics_experience ? $lytics_experience->getConfiguration() : '';
 
-    // dump lytics_experience values to see what is available
-    // if ($lytics_experience) {
-    //   var_dump($lytics_experience->getTitle());
-    //   var_dump($lytics_experience->getDescription());
-    //   var_dump($lytics_experience->getConfiguration());
-    // }
-
-    // Form elements definition.
     $form['id'] = [
       '#type' => 'hidden',
       '#value' => $lytics_experience ? $lytics_experience->id() : NULL,
@@ -134,8 +152,21 @@ class ExperienceManagerForm extends FormBase
 
     $form['submit'] = [
       '#type' => 'submit',
-      '#value' => $this->t('Submit'),
+      '#value' => $this->t('Save'),
+      '#attributes' => [
+        'style' => 'background: linear-gradient(88.28deg, #29183E 39.14%, #0E5BA3 99.68%); color: white; border: none; padding: 15px 50px; border-radius: 5px; float: right;',
+      ],
     ];
+
+    $form['actions']['delete'] = [
+      '#type' => 'submit',
+      '#value' => $this->t('Delete'),
+      '#submit' => ['::deleteExperience'],
+      '#attributes' => [
+        'style' => 'background-color: red; color: white; border: none; padding: 15px 20px; border-radius: 5px; float: left;',
+      ],
+    ];
+
 
     return $form;
   }
@@ -160,15 +191,6 @@ class ExperienceManagerForm extends FormBase
     // Save form submission as a Lytics Experience entity.
     $values = $form_state->getValues();
 
-    // Validate and encode the configuration data to JSON.
-    // $configuration_json = $values['configuration'];
-    // $decoded_configuration = Json::decode($configuration_json);
-    // if ($decoded_configuration === null) {
-    //   // Configuration data is not valid JSON.
-    //   $this->messenger->addError($this->t('The configuration must be valid JSON.'));
-    //   return;
-    // }
-
     // If an entity ID is present, load the entity for editing; otherwise, create a new one.
     $entity = !empty($values['id']) ? LyticsExperience::load($values['id']) : LyticsExperience::create();
     $entity->setTitle($values['title']);
@@ -177,8 +199,15 @@ class ExperienceManagerForm extends FormBase
     $entity->setStatus($values['status']);
     $entity->save();
 
-    // Use messenger service to display a success message.
+    // Display a success message.
     $this->messenger->addMessage($this->t('Lytics Experience saved successfully.'));
+
+    // Clear cache for the LyticsExperience entity type.
+    $entity_type_id = $entity->getEntityTypeId();
+    Cache::invalidateTags(["entity_type:$entity_type_id"]);
+
+    // Clear the page cache.
+    \Drupal::service('page_cache_kill_switch')->trigger();
 
     $form_state->setRedirect('lytics.manage_web_experiences');
   }
