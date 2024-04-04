@@ -1,6 +1,40 @@
 import React from "react";
 import { Box } from "@mui/material";
 import WidgetWizard from "./components/widgetWizard";
+import { createTheme, ThemeProvider, styled } from "@mui/material/styles";
+
+const theme = createTheme({
+  components: {
+    MuiButton: {
+      styleOverrides: {
+        root: {
+          "&:focus": {
+            boxShadow: "none",
+            borderColor: "none",
+          },
+        },
+      },
+    },
+    MuiTextField: {
+      styleOverrides: {
+        root: {
+          width: "100%",
+          "& .MuiFormHelperText-root": {
+            color: "red",
+            fontSize: "14px",
+          },
+          "& .MuiInputBase-input": {
+            backgroundColor: "#FFF",
+            "&:focus": {
+              boxShadow: "none",
+              borderColor: "none",
+            },
+          },
+        },
+      },
+    },
+  },
+});
 
 type CoreWidgetWizardProps = {
   accountid: string;
@@ -18,11 +52,13 @@ const CoreWidgetWizard: React.FC<CoreWidgetWizardProps> = ({
 
   return (
     <Box p={0} mb={2} bgcolor="#FFF">
-      <WidgetWizard
-        accountid={accountid || ""}
-        accesstoken={accesstoken || ""}
-        pathforaconfig={pathforaconfig || ""}
-      />
+      <ThemeProvider theme={theme}>
+        <WidgetWizard
+          accountid={accountid || ""}
+          accesstoken={accesstoken || ""}
+          pathforaconfig={pathforaconfig || ""}
+        />
+      </ThemeProvider>
     </Box>
   );
 };

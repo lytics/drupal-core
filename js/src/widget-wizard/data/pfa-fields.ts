@@ -57,6 +57,7 @@ import { CloseAction } from "./fields/callbacks/closeAction";
 import { OnInit } from "./fields/callbacks/onInit";
 import { OnLoad } from "./fields/callbacks/onLoad";
 import { Audience, AudienceWithOptions } from "./fields/audience";
+import { FormElements } from "./fields/formElements";
 
 export interface Field {
   id: string;
@@ -142,6 +143,7 @@ export const onInit = OnInit;
 export const onLoad = OnLoad;
 export const audience = Audience;
 export const audienceWithOptions = AudienceWithOptions;
+export const formElements = FormElements;
 
 // form schema builder
 // content recommendations

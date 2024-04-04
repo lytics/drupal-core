@@ -16,6 +16,12 @@ export const Type: Field = {
       value: "form",
     },
   ],
+  dependencies: [
+    {
+      value: "form",
+      fieldsToShow: ["formElements"],
+    },
+  ],
   required: true,
   hidden: false,
   support: ["*"],

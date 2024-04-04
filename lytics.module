@@ -53,6 +53,7 @@ function lytics_page_attachments(array &$attachments)
         $cfgObj = json_decode($rawConfig);
         $details = $cfgObj->details;
         $payload = $cfgObj->config;
+        $type = ucfirst($details->type);
 
         // generate output
         $variable = '_pfacfg_' . $payload->id;
@@ -83,7 +84,7 @@ function lytics_page_attachments(array &$attachments)
 
         $output .= '__ly_modules.push({
           "segment": "' . $details->audience . '",
-          "widget": new pathfora.Message(_pfacfg_' . $payload->id . ')
+          "widget": new pathfora.' . $type . '(_pfacfg_' . $payload->id . ')
         });' . "\n";;
 
         return $output;

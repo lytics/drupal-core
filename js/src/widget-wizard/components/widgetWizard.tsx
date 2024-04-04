@@ -56,6 +56,7 @@ import {
   onInit,
   onLoad,
   audience,
+  formElements,
 } from "../data/pfa-fields";
 
 import { TextAreaInput } from "./form/textarea";
@@ -70,6 +71,7 @@ import { BrandingSection } from "./branding";
 import { DisplayRulesSection } from "./displayRules";
 import { PathforaHandler } from "../utility/pathforaInterface";
 import { CallbackFnEditor } from "./form/callbackFn";
+import { FormBuilder } from "./formBuilder";
 
 import { removeEmptyObjects, getValueByDotNotation } from "../utility/objects";
 
@@ -175,6 +177,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     onInit,
     onLoad,
     audience,
+    formElements,
   ];
 
   // initalize the pathfora handler
@@ -679,6 +682,9 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                     <Tab label="Layout" id={"basic-tab-2"} />
                     <Tab label="Branding" id={"basic-tab-3"} />
                     <Tab label="Display Rules" id={"basic-tab-4"} />
+                    {formValues[type.id] === "form" && (
+                      <Tab label="Form Fields" id={"basic-tab-5"} />
+                    )}
                   </Tabs>
 
                   {/* Messaging Tab */}
@@ -732,6 +738,16 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                       spacing={inputSpaceVert}
                     />
                   </TabPanel>
+
+                  {/* Form Fields */}
+                  {formValues[type.id] === "form" && (
+                    <TabPanel value={basicEditorTabValue} index={5}>
+                      <FormBuilder
+                        formValues={formValues}
+                        handleChange={handleChange}
+                      />
+                    </TabPanel>
+                  )}
                 </Box>
               )}
             </Stack>
