@@ -8,12 +8,14 @@ use Drupal\Core\Form\FormStateInterface;
 /**
  * Defines a form that configures Lytics settings.
  */
-class LyticsSettingsForm extends ConfigFormBase {
+class LyticsSettingsForm extends ConfigFormBase
+{
 
   /**
    * {@inheritdoc}
    */
-  protected function getEditableConfigNames() {
+  protected function getEditableConfigNames()
+  {
     return [
       'lytics.settings',
     ];
@@ -22,14 +24,16 @@ class LyticsSettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function getFormId() {
+  public function getFormId()
+  {
     return 'lytics_settings_form';
   }
 
   /**
    * {@inheritdoc}
    */
-  public function buildForm(array $form, FormStateInterface $form_state) {
+  public function buildForm(array $form, FormStateInterface $form_state)
+  {
     $config = $this->config('lytics.settings');
 
     $form['enabled'] = [
@@ -39,12 +43,10 @@ class LyticsSettingsForm extends ConfigFormBase {
       '#description' => $this->t('Enable or disable Lytics integration.'),
     ];
 
-    // Grouped fields.
     $form['settings'] = [
       '#type' => 'details',
       '#title' => $this->t('Lytics Tag Configuration'),
       '#open' => TRUE,
-      // Use the #states property to make this group visible only if 'enabled' is checked.
       '#states' => [
         'visible' => [
           ':input[name="enabled"]' => ['checked' => TRUE],
@@ -72,7 +74,8 @@ class LyticsSettingsForm extends ConfigFormBase {
   /**
    * {@inheritdoc}
    */
-  public function submitForm(array &$form, FormStateInterface $form_state) {
+  public function submitForm(array &$form, FormStateInterface $form_state)
+  {
     $this->config('lytics.settings')
       ->set('enabled', $form_state->getValue('enabled'))
       ->set('tag_id', $form_state->getValue('tag_id'))
