@@ -23,10 +23,9 @@ class SettingsForm extends ConfigFormBase
     $config = $this->config('lytics.settings');
     $existingToken = $config->get('apitoken');
 
-    // Handle on by default
     $enableTagDefaultValue = $config->get('enable_tag');
     if ($enableTagDefaultValue === NULL) {
-      $enableTagDefaultValue = TRUE; // Default to true if not yet configured.
+      $enableTagDefaultValue = TRUE;
     }
 
     $form['apitoken'] = [
@@ -38,7 +37,6 @@ class SettingsForm extends ConfigFormBase
       '#attributes' => ['class' => ['js-password-field']],
     ];
 
-    // Display saved account details if available
     if ($config->get('account_id') && $config->get('account_name') && $config->get('domain')) {
       $form['account_details'] = [
         '#type' => 'details',

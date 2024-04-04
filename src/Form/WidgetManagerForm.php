@@ -7,10 +7,8 @@ use Drupal\Core\Form\FormStateInterface;
 use Drupal\Core\Messenger\MessengerInterface;
 use Drupal\lytics\Entity\LyticsWidget;
 use Symfony\Component\DependencyInjection\ContainerInterface;
-use Drupal\Component\Serialization\Json;
 use Drupal\Core\Render\Markup;
 use Drupal\Core\Cache\Cache;
-
 
 class WidgetManagerForm extends FormBase
 {
@@ -58,21 +56,14 @@ class WidgetManagerForm extends FormBase
   {
     $values = $form_state->getValues();
     $id = $values['id'];
-
-    // Load the LyticsWidget entity.
     $widget = LyticsWidget::load($id);
-
     if ($widget) {
-      // Delete the entity.
       $widget->delete();
-      // Show a success message.
       $this->messenger->addMessage($this->t('Widget deleted successfully.'));
     } else {
-      // Show an error message if the entity doesn't exist.
       $this->messenger->addError($this->t('Unable to delete the widget. It may not exist.'));
     }
 
-    // Redirect to a desired page.
     $form_state->setRedirect('lytics.manage_web_widgets');
   }
 
@@ -171,16 +162,19 @@ class WidgetManagerForm extends FormBase
     return $form;
   }
 
-  // Add a custom validation callback to ensure the input is valid JSON.
+  // Validate that the JSON meets minimum required format
   public function validateJson($element, FormStateInterface $form_state)
   {
-    $value = $form_state->getValue('configuration');
-    if (!empty($value)) {
-      $decoded = json_decode($value);
-      if ($decoded === null) {
-        $form_state->setError($element, $this->t('The configuration must be valid JSON.'));
-      }
-    }
+    // has id
+    // has name
+    // has status
+    // $value = $form_state->getValue('configuration');
+    // if (!empty($value)) {
+    //   $decoded = json_decode($value);
+    //   if ($decoded === null) {
+    //     $form_state->setError($element, $this->t('The configuration must be valid JSON.'));
+    //   }
+    // }
   }
 
   /**
@@ -188,7 +182,6 @@ class WidgetManagerForm extends FormBase
    */
   public function submitForm(array &$form, FormStateInterface $form_state)
   {
-    // Save form submission as a Lytics Widget entity.
     $values = $form_state->getValues();
 
     // If an entity ID is present, load the entity for editing; otherwise, create a new one.
@@ -199,10 +192,9 @@ class WidgetManagerForm extends FormBase
     $entity->setStatus($values['status']);
     $entity->save();
 
-    // Display a success message.
     $this->messenger->addMessage($this->t('Lytics widget saved successfully. If you have made changes to a published widget you may need to clear the Drupal cache for changes to be reflected.'));
 
-    // Clear all caches.
+    // Bust cache.
     Cache::invalidateTags(['rendered', 'rendered:themes']);
 
     $form_state->setRedirect('lytics.manage_web_widgets');

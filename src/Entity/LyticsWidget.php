@@ -5,8 +5,6 @@ namespace Drupal\lytics\Entity;
 use Drupal\Core\Entity\ContentEntityBase;
 use Drupal\Core\Entity\EntityTypeInterface;
 use Drupal\Core\Field\BaseFieldDefinition;
-use Drupal\Component\Serialization\Json;
-
 
 /**
  * Defines the Lytics Widget entity.
