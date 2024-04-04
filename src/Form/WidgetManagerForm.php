@@ -77,6 +77,61 @@ class WidgetManagerForm extends FormBase
     $apitoken = $config->get('apitoken');
     $config = $lytics_widget ? $lytics_widget->getConfiguration() : '';
 
+    function getAvailableAudiences($apitoken)
+    {
+      $url = "https://api.lytics.io/v2/segment?table=user&valid=true&kind=segment";
+
+      $ch = curl_init($url);
+      curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
+      curl_setopt($ch, CURLOPT_HTTPHEADER, array(
+        'Authorization: ' . $apitoken,
+      ));
+
+      $response = curl_exec($ch);
+
+      if ($response === false) {
+        error_log("Error: " . curl_error($ch));
+        return [];
+      }
+
+      $httpCode = curl_getinfo($ch, CURLINFO_HTTP_CODE);
+      if ($httpCode >= 400) {
+        error_log("Request failed with status: " . $response);
+        return [];
+      }
+
+      curl_close($ch);
+
+      $data = json_decode($response, true);
+
+      if ($data === null || !isset($data['data']) || !is_array($data['data'])) {
+        error_log("Unexpected response format");
+        return [];
+      }
+
+      $segs = $data['data'];
+
+      $publicSegments = array_filter($segs, function ($segment) {
+        return $segment['is_public'] === true;
+      });
+
+      $options = array_map(function ($segment) {
+        return array(
+          'label' => $segment['name'],
+          'value' => $segment['slug_name'],
+          'type' => 'string'
+        );
+      }, $publicSegments);
+
+      usort($options, function ($a, $b) {
+        return strcmp($a['label'], $b['label']);
+      });
+
+      return $options;
+    }
+
+    $audiences = getAvailableAudiences($apitoken);
+
     $form['id'] = [
       '#type' => 'hidden',
       '#value' => $lytics_widget ? $lytics_widget->id() : NULL,
@@ -133,7 +188,7 @@ class WidgetManagerForm extends FormBase
     ];
 
     $form['widget_wizard'] = [
-      '#markup' => Markup::create('<lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '"></lytics-widgetwiz>'),
+      '#markup' => Markup::create('<lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '" availableaudiences="' . base64_encode(json_encode($audiences)) . '"></lytics-widgetwiz>'),
       '#attached' => [
         'library' => [
           'lytics/lytics-web-component',
