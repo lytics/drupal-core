@@ -1,0 +1,42 @@
+<?php
+
+use Drupal\Core\Database\Schema\Blueprint;
+use Drupal\Core\Database\Schema\Schema;
+
+/**
+ * Implements hook_schema().
+ */
+function lytics_schema()
+{
+  $schema['lytics_widget'] = [
+    'description' => 'The base table for Lytics Widgets.',
+    'fields' => [
+      'id' => [
+        'type' => 'serial',
+        'not null' => TRUE,
+        'description' => 'Primary Key: Unique Widget ID.',
+      ],
+      'title' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'description' => 'Widget title.',
+      ],
+      'description' => [
+        'type' => 'text',
+        'description' => 'Widget description.',
+      ],
+      'config' => [
+        'type' => 'text',
+        'description' => 'Widget configuration.',
+      ],
+      'status' => [
+        'type' => 'varchar',
+        'length' => 255,
+        'description' => 'Widget status.',
+      ],
+    ],
+    'primary key' => ['id'],
+  ];
+
+  return $schema;
+}

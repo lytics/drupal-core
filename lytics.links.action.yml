@@ -1,0 +1,5 @@
+entity.lytics_widget_set.add_form:
+  route_name: lytics.manage_web_widgets.add
+  title: "Add Widget"
+  appears_on:
+    - lytics.manage_web_widgets
