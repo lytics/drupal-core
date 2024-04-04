@@ -13,3 +13,35 @@ lytics.settings_form:
     _title: "Lytics Configuration"
   requirements:
     _permission: "manage lytics connection"
+
+system.admin_structure_lytics:
+  path: "/admin/structure/lytics"
+  defaults:
+    _controller: '\Drupal\system\Controller\SystemController::systemAdminMenuBlockPage'
+    _title: "Lytics Personalization Engine"
+  requirements:
+    _permission: "manage lytics connection"
+
+lytics.manage_web_widgets:
+  path: "/admin/structure/lytics_widgets/manage"
+  defaults:
+    _title: "Manage Lytics Widgets"
+    _controller: '\Drupal\lytics\Controller\LyticsWidgetController::manageWidgetsListPage'
+  requirements:
+    _permission: "manage lytics connection"
+
+lytics.manage_web_widgets.add:
+  path: "/admin/structure/lytics_widgets/manage/edit"
+  defaults:
+    _form: '\Drupal\lytics\Form\WidgetManagerForm'
+    _title: "Widget Manager"
+  requirements:
+    _permission: "manage lytics connection"
+
+lytics.manage_web_widgets.edit:
+  path: "/admin/structure/lytics_widgets/manage/{lytics_widget}/edit"
+  defaults:
+    _form: '\Drupal\lytics\Form\WidgetManagerForm'
+    _title: "Widget Manager"
+  requirements:
+    _permission: "manage lytics connection"

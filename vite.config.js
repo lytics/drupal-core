@@ -1,4 +1,5 @@
 import { defineConfig } from "vite";
+import react from "@vitejs/plugin-react";
 import path, { resolve } from "path";
 import typescript from "@rollup/plugin-typescript";
 import { viteStaticCopy } from "vite-plugin-static-copy";
@@ -41,6 +42,9 @@ function compileSCSS() {
 }
 
 export default defineConfig({
+  esbuild: {
+    target: "esnext",
+  },
   server: {
     watch: {
       include: [
@@ -64,6 +68,7 @@ export default defineConfig({
     },
   },
   plugins: [
+    react(),
     compileSCSS(),
     typescript({
       tsconfig: "./tsconfig.json",
@@ -151,13 +156,18 @@ export default defineConfig({
     },
   },
   build: {
+    minify: true,
     outDir: outDir,
     rollupOptions: {
       input: {
-        main: path.resolve(__dirname, "js/main.ts"),
+        pathforaHelper: path.resolve(__dirname, "js/lytics-pathfora-helper.ts"),
+        widgetWizardWC: path.resolve(
+          __dirname,
+          "js/lytics-widget-wizard-wc.tsx"
+        ),
         inlineRecommendation: path.resolve(
           __dirname,
-          "js/inline-recommendation.ts"
+          "js/lytics-inline-recommendation.ts"
         ),
         style: path.resolve(__dirname, "styles/main.scss"),
       },

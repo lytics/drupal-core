@@ -1,7 +1,7 @@
 // ContentRecommendation.ts
 
-import { DrupalSettings } from "../types/drupalTypes";
-import { getRecommendation } from "./api/getRecommendation";
+import { DrupalSettings } from "../../types/drupalTypes";
+import { getRecommendation } from "../api/getRecommendation";
 
 // Ensure Drupal and drupalSettings are recognized
 declare const Drupal: any;
@@ -13,15 +13,12 @@ export class ContentRecommendation {
   public static attach(context: HTMLElement, settings: DrupalSettings): void {
     if (!ContentRecommendation.attached) {
       ContentRecommendation.attached = true;
-      console.log("Rendering content recommendations.");
 
       const populateRecommendation = async (entity: any): Promise<void> => {
         const uid = entity?.data?.user?._uid;
         const accountId = settings?.lytics?.account_id;
         const collection = settings?.lytics?.content_collection_id;
         const maxItems = settings?.lytics?.number_of_recommendations;
-
-        console.log("Max items:", maxItems);
 
         try {
           const data = await getRecommendation(accountId, uid, collection);
