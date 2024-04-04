@@ -18,7 +18,6 @@ class LyticsWidgetController extends ControllerBase
 
     $widgets = LyticsWidget::loadMultiple();
 
-    // Build the table
     $headers = [
       'title' => $this->t('Title'),
       'description' => $this->t('Description'),
@@ -29,9 +28,7 @@ class LyticsWidgetController extends ControllerBase
     $rows = [];
     foreach ($widgets as $widget) {
       $status = $widget->getStatus();
-      // if published color is green, if paused color is yellow, if anything else color is gray
       $statusColor = $status == 'published' ? '#00D27C' : ($status == 'paused' ? '#FCC504' : '#DBDFE4');
-
       $editUrl = Url::fromRoute('lytics.manage_web_widgets.edit', ['lytics_widget' => $widget->id()]);
       $rows[] = [
         'title' => $widget->getTitle(),

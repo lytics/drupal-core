@@ -46,7 +46,7 @@ class LyticsWidget extends ContentEntityBase
   {
     $fields['id'] = BaseFieldDefinition::create('integer')
       ->setLabel('ID')
-      ->setDescription('The ID of the Lytics Widget entity.')
+      ->setDescription('Unique ID for the Lytics Widget entity.')
       ->setReadOnly(TRUE);
 
     $fields['title'] = BaseFieldDefinition::create('string')
