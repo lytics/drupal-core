@@ -3,6 +3,7 @@ import { Box, Button, Stack, Tab, Tabs, Typography } from "@mui/material";
 
 import {
   Field,
+  SelectOption,
   type,
   headline,
   layout,
@@ -79,6 +80,8 @@ interface WidgetWizardProps {
   accountid: string;
   accesstoken: string;
   pathforaconfig: string;
+  availableaudiences: string;
+  availablefields: string;
 }
 
 const inputSpaceVert = 4;
@@ -109,6 +112,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   accountid,
   accesstoken,
   pathforaconfig,
+  availableaudiences,
 }) => {
   const [formValues, setFormValues] = useState<{
     [key: string]: any;
@@ -121,6 +125,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   const [advancedEditorTabValue, setAdvancedEditorTabValue] = useState(0);
   const [renderedConfig, setRenderedConfig] = useState(pathforaconfig);
   const [pathfora, setPathfora] = useState<any>();
+  const [audiences, setAudiences] = useState<SelectOption[]>([]);
 
   const fields: Field[] = [
     type,
@@ -179,6 +184,13 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     audience,
     formElements,
   ];
+
+  useEffect(() => {
+    if (availableaudiences) {
+      const decodedAudiences = atob(availableaudiences);
+      setAudiences(JSON.parse(decodedAudiences));
+    }
+  }, []);
 
   // initalize the pathfora handler
   useEffect(() => {
@@ -704,7 +716,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                       formValues={formValues}
                       isFieldSet={isFieldSet}
                       handleChange={handleChange}
-                      apitoken={accesstoken}
+                      audiences={audiences}
                     />
                   </TabPanel>
 

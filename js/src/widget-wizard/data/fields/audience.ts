@@ -1,48 +1,5 @@
 import { Field, SelectOption } from "../pfa-fields";
 
-const getAvailableAudiences = (apitoken: string): Promise<SelectOption[]> => {
-  return fetch(
-    "https://api.lytics.io/v2/segment?table=user&valid=true&kind=segment",
-    {
-      method: "GET",
-      headers: {
-        Authorization: apitoken,
-      },
-    }
-  )
-    .then((response) => {
-      if (!response.ok) {
-        console.error("Request failed with status:", response.status);
-        return [];
-      }
-      return response.json();
-    })
-    .then((data) => {
-      const segs = data.data;
-      if (!Array.isArray(segs)) {
-        console.error("Unexpected response format");
-        return [];
-      }
-      const publicSegments = segs.filter(
-        (segment: any) => segment.is_public === true
-      );
-      const options: SelectOption[] = publicSegments.map((segment: any) => ({
-        label: segment.name,
-        value: segment.slug_name,
-        type: "string",
-      }));
-
-      // sort by label
-      options.sort((a, b) => a.label.localeCompare(b.label));
-
-      return options;
-    })
-    .catch((error) => {
-      console.error("Error fetching available audiences:", error);
-      return [];
-    });
-};
-
 export const Audience: Field = {
   id: "audience",
   label: "Target Audience",
@@ -55,10 +12,8 @@ export const Audience: Field = {
   render: "details.audience",
 };
 
-export const AudienceWithOptions: (apitoken: string) => Promise<Field> = async (
-  apitoken: string
-) => {
+export const AudienceWithOptions = (audiences: SelectOption[]) => {
   let payload = Audience;
-  payload.options = await getAvailableAudiences(apitoken);
+  payload.options = audiences;
   return payload;
 };

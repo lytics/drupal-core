@@ -40,12 +40,16 @@ type CoreWidgetWizardProps = {
   accountid: string;
   accesstoken: string;
   pathforaconfig: string;
+  availableaudiences: string;
+  availablefields: string;
 };
 
 const CoreWidgetWizard: React.FC<CoreWidgetWizardProps> = ({
   accountid,
   accesstoken,
   pathforaconfig,
+  availableaudiences,
+  availablefields,
 }) => {
   // url decode the pathfora config
   pathforaconfig = atob(pathforaconfig);
@@ -57,6 +61,8 @@ const CoreWidgetWizard: React.FC<CoreWidgetWizardProps> = ({
           accountid={accountid || ""}
           accesstoken={accesstoken || ""}
           pathforaconfig={pathforaconfig || ""}
+          availableaudiences={availableaudiences || ""}
+          availablefields={availablefields || ""}
         />
       </ThemeProvider>
     </Box>

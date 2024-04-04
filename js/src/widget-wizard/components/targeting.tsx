@@ -10,6 +10,7 @@ import {
   audience,
   audienceWithOptions,
   Field,
+  SelectOption,
 } from "../data/pfa-fields";
 import { NumberedSection } from "../components/form/numberedSection";
 
@@ -17,25 +18,20 @@ interface TargetingSectionProps {
   formValues: { [key: string]: string };
   isFieldSet: (id: string) => boolean;
   handleChange: (id: string, value: URLContainsItem[] | string) => void;
-  apitoken: string;
+  audiences: SelectOption[];
 }
 
 export const TargetingSection: React.FC<TargetingSectionProps> = ({
   formValues,
   handleChange,
   isFieldSet,
-  apitoken,
+  audiences,
 }) => {
   const [audienceField, setAudienceField] = useState<Field | null>(null);
 
   useEffect(() => {
-    const fetchAudienceField = async () => {
-      const field = await audienceWithOptions(apitoken);
-      setAudienceField(field);
-    };
-
-    fetchAudienceField();
-  }, [apitoken]);
+    setAudienceField(audienceWithOptions(audiences));
+  }, []);
 
   return (
     <>
