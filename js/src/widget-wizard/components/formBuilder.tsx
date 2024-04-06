@@ -20,7 +20,8 @@ import {
 } from "@mui/icons-material";
 import { NumberedSection } from "../components/form/numberedSection";
 import { formElements as formElementsData } from "../data/pfa-fields";
-import { Type } from "../data/fields/type";
+import { EmptyState } from "../utility/emptyState";
+
 type FormType = "text" | "email" | "textarea" | "select" | "checkbox" | "radio";
 
 interface FormValue {
@@ -473,7 +474,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({
 
   return (
     <NumberedSection
-      number={6}
+      number={7}
       headline={
         "Configure the inputs you would like to capture from your visitors in this lead capture form."
       }
@@ -481,24 +482,9 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({
       <Stack direction="row" spacing={2}>
         <Stack flex={1} spacing={2}>
           {formElements.length === 0 && (
-            <Stack
-              borderRadius={2}
-              textAlign={"center"}
-              justifyContent={"center"}
-              alignItems={"center"}
-              height={"100%"}
-              bgcolor={"#EFEFEF"}
-            >
-              <Typography
-                sx={{
-                  fontSize: "18px",
-                  fontWeight: 600,
-                  color: "#CACACA",
-                }}
-              >
-                Add form elements using the buttons to the right.
-              </Typography>
-            </Stack>
+            <EmptyState
+              message={"Add form elements using the buttons to the right."}
+            />
           )}
           {formElements.map((element, index) => (
             <Box key={element.id}>

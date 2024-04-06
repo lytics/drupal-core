@@ -10,7 +10,6 @@ import {
   SelectChangeEvent,
 } from "@mui/material";
 import { Field } from "../../data/pfa-fields";
-import { helperTextStyles } from "../styles/inputLabel";
 
 export interface SelectMultipleInputProps {
   field: Field;
@@ -65,16 +64,6 @@ export const SelectMultipleInput: React.FC<SelectMultipleInputProps> = (
             renderValue={(selected) => {
               return selected.join(", ");
             }}
-            sx={{
-              width: "100%",
-              "& .MuiSelect-select": {
-                backgroundColor: "#FFF",
-                "&:focus": {
-                  boxShadow: "none",
-                  borderColor: "none",
-                },
-              },
-            }}
           >
             {field.options?.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -85,13 +74,7 @@ export const SelectMultipleInput: React.FC<SelectMultipleInputProps> = (
               </MenuItem>
             ))}
           </Select>
-          <FormHelperText
-            sx={{
-              ...helperTextStyles,
-            }}
-          >
-            {field.description || undefined}
-          </FormHelperText>
+          <FormHelperText>{field.description || undefined}</FormHelperText>
         </FormControl>
       )}
     </>

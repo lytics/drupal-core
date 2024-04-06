@@ -10,6 +10,10 @@ const LyticswidgetWizardWC = r2wc(WidgetWizard, React, ReactDOM, {
     pathforaconfig: "string",
     availableaudiences: "string",
     availablefields: "string",
+    titlefield: "string",
+    descriptionfield: "string",
+    statusfield: "string",
+    configurationfield: "string",
   },
 });
 

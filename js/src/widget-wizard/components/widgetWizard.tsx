@@ -78,13 +78,19 @@ import { removeEmptyObjects, getValueByDotNotation } from "../utility/objects";
 
 interface WidgetWizardProps {
   accountid: string;
-  accesstoken: string;
+  accesstoken?: string;
   pathforaconfig: string;
   availableaudiences: string;
   availablefields: string;
+
+  // parent fields
+  titlefield: string;
+  descriptionfield: string;
+  statusfield: string;
+  configurationfield: string;
 }
 
-const inputSpaceVert = 4;
+const inputSpaceVert = 3;
 
 interface TabPanelProps {
   children?: React.ReactNode;
@@ -102,6 +108,9 @@ function TabPanel(props: TabPanelProps) {
       flex={1}
       id={`configuration-panel-${index}`}
       {...other}
+      minHeight={"400px"}
+      bgcolor={"#F7F7F7"}
+      ml={1}
     >
       {value === index && <Box>{children}</Box>}
     </Box>
@@ -109,10 +118,12 @@ function TabPanel(props: TabPanelProps) {
 }
 
 const WidgetWizard: React.FC<WidgetWizardProps> = ({
-  accountid,
-  accesstoken,
   pathforaconfig,
   availableaudiences,
+  titlefield,
+  descriptionfield,
+  statusfield,
+  configurationfield,
 }) => {
   const [formValues, setFormValues] = useState<{
     [key: string]: any;
@@ -126,6 +137,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   const [renderedConfig, setRenderedConfig] = useState(pathforaconfig);
   const [pathfora, setPathfora] = useState<any>();
   const [audiences, setAudiences] = useState<SelectOption[]>([]);
+  const [slugLink, setSlugLink] = useState<boolean>(true);
 
   const fields: Field[] = [
     type,
@@ -192,7 +204,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     }
   }, []);
 
-  // initalize the pathfora handler
+  // initialize the pathfora handler
   useEffect(() => {
     const pathforaHandler = async () => {
       try {
@@ -207,10 +219,12 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     pathforaHandler();
   }, []);
 
+  // render existing configuration
   useEffect(() => {
     updateValuesFromConfig(pathforaconfig);
   }, []);
 
+  // update source fields when any value changes
   useEffect(() => {
     checkSourceLink();
   }),
@@ -255,6 +269,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
         ...prevState,
         [id]: value,
       }));
+
       checkDependency(field.id, value);
     });
   };
@@ -271,12 +286,43 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     setAdvancedEditorTabValue(newValue);
   };
 
+  const sluggifyString = (str: string) => {
+    return str
+      .toLowerCase()
+      .replace(/ /g, "_")
+      .replace(/[^a-z0-9_-]/g, "");
+  };
+
+  const handleSlugLink = (fieldId: string, value: any) => {
+    // special case handler for slug linking
+    if (fieldId === widgetTitle.id && slugLink) {
+      if (
+        formValues[widgetSlug.id] &&
+        formValues[widgetSlug.id] !== sluggifyString(formValues[widgetTitle.id])
+      ) {
+        setSlugLink(false);
+        return;
+      }
+
+      setFormValues((prevFormValues) => ({
+        ...prevFormValues,
+        [widgetSlug.id]: sluggifyString(value),
+      }));
+    }
+    if (fieldId === widgetSlug.id) {
+      // if it doesn't match the slugified title then unlink it
+      if (value !== sluggifyString(formValues[widgetTitle.id])) {
+        setSlugLink(false);
+      }
+    }
+  };
+
   const handleChange = (fieldId: string, value: any) => {
+    handleSlugLink(fieldId, value);
     setFormValues((prevFormValues) => ({
       ...prevFormValues,
       [fieldId]: value,
     }));
-
     checkDependency(fieldId, value);
   };
 
@@ -316,22 +362,22 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
 
   const checkSourceLink = () => {
     const titleElement = document.getElementById(
-      "edit-title"
+      titlefield
     ) as HTMLInputElement;
     titleElement.value = formValues[widgetTitle.id] as string;
 
     const descriptionElement = document.getElementById(
-      "edit-description"
+      descriptionfield
     ) as HTMLInputElement;
     descriptionElement.value = formValues[widgetDescription.id] as string;
 
     const statusElement = document.getElementById(
-      "edit-status"
+      statusfield
     ) as HTMLInputElement;
     statusElement.value = formValues[widgetStatus.id] as string;
 
     const configElement = document.getElementById(
-      "edit-configuration"
+      configurationfield
     ) as HTMLInputElement;
     configElement.value = renderConfiguration();
   };
@@ -571,7 +617,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                       borderColor: "none",
                     },
                   },
-                  background: "#ECECEC",
+                  background: "#E5E5EB",
                 }}
               >
                 <Tab label="Basic Editor" />

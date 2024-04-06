@@ -12,7 +12,7 @@ export interface NumberedSectionProps {
 
 export const StepHeader = ({ number, label, description = "" }) => {
   return (
-    <Stack direction="row" spacing={2} alignItems="center" pb={2}>
+    <Stack direction="row" spacing={2} alignItems="center" pb={0}>
       <Avatar
         sx={{
           background:
@@ -47,9 +47,7 @@ export const NumberedSection: React.FC<NumberedSectionProps> = ({
       direction="column"
       spacing={inputSpaceVertical || 3}
       flex={1}
-      bgcolor={"#F7F7F7"}
       p={5}
-      ml={1}
       sx={sx}
     >
       <StepHeader number={number} label={headline} description={description} />

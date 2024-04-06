@@ -29,7 +29,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({
 }) => {
   return (
     <NumberedSection
-      number={4}
+      number={5}
       headline={"How would you like to configure the design of your widget?"}
     >
       <SelectInput

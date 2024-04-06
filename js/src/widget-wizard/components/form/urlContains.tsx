@@ -11,8 +11,8 @@ import {
   TextField,
 } from "@mui/material";
 import DeleteIcon from "@mui/icons-material/Delete";
-
 import { Field } from "../../data/pfa-fields";
+import { PinkHighlight } from "../../utility/colors";
 
 export interface URLContainsItem {
   match: string;
@@ -28,7 +28,6 @@ export interface MatchValueFormProps {
 
 export const URLContainsBuilder: React.FC<MatchValueFormProps> = ({
   field,
-  visible,
   formValues,
   handleChange,
 }) => {
@@ -53,7 +52,7 @@ export const URLContainsBuilder: React.FC<MatchValueFormProps> = ({
   };
 
   const handleAddRule = () => {
-    setItems([...items, { match: "simple", value: "" }]);
+    setItems([...items, { match: "string", value: "" }]);
   };
 
   const handleDeleteRule = (index) => {
@@ -71,6 +70,46 @@ export const URLContainsBuilder: React.FC<MatchValueFormProps> = ({
     handleChange(field.id, formattedItems);
   }, [items]);
 
+  const getLabel = (item) => {
+    switch (item.match) {
+      case "string":
+        return (
+          <>
+            Enter a value that should match any portion of your target URL. For
+            example, entering <b style={{ color: PinkHighlight }}>example</b>{" "}
+            will match https://test.com/my/
+            <b style={{ color: PinkHighlight }}>test</b>
+            /path
+          </>
+        );
+      case "simple":
+        return (
+          <>
+            Enter a value that should match the domain and path of your target
+            URL. For example, entering{" "}
+            <b style={{ color: PinkHighlight }}>test.com/my/path</b> will match
+            https:<b style={{ color: PinkHighlight }}>//test.com/my/path</b>
+            ?query=param
+          </>
+        );
+      case "exact":
+        return (
+          <>
+            Enter a value that should exactly match the full target URL
+            including protocol and query parameters. For example, entering{" "}
+            <b style={{ color: PinkHighlight }}>https://test.com?query=param</b>{" "}
+            will only be shown on that exact URL.
+          </>
+        );
+      case "regex":
+        return (
+          <>Enter a valid regular expression to be evaluated against the URL.</>
+        );
+      default:
+        return "Select a match type.";
+    }
+  };
+
   return (
     <Box>
       {items.map((item, index) => (
@@ -85,38 +124,24 @@ export const URLContainsBuilder: React.FC<MatchValueFormProps> = ({
               size="small"
               onChange={(event) => handleMatchChange(index, event)}
               sx={{
-                width: "100%",
-                "& .MuiSelect-select": {
-                  backgroundColor: "#FFF",
-                  "&:focus": {
-                    boxShadow: "none",
-                    borderColor: "none",
-                  },
-                },
+                borderRadius: "5px",
               }}
             >
+              <MenuItem value="string">String</MenuItem>
               <MenuItem value="simple">Simple</MenuItem>
               <MenuItem value="exact">Exact</MenuItem>
-              <MenuItem value="string">String</MenuItem>
               <MenuItem value="regex">Regex</MenuItem>
             </Select>
           </FormControl>
 
           <TextField
-            label="Match Value"
+            label={"Match Value"}
+            helperText={getLabel(item)}
             value={item.value}
             onChange={(event) => handleValueChange(index, event)}
             size="small"
             sx={{
               m: 1,
-              width: "100%",
-              "& .MuiInputBase-input": {
-                backgroundColor: "#FFF",
-                "&:focus": {
-                  boxShadow: "none",
-                  borderColor: "none",
-                },
-              },
             }}
           />
 

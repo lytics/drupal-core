@@ -7,7 +7,6 @@ import {
   Select,
 } from "@mui/material";
 import { Field } from "../../data/pfa-fields";
-import { helperTextStyles } from "../styles/inputLabel";
 
 export interface SelectInputProps {
   field: Field;
@@ -44,16 +43,6 @@ export const SelectInput: React.FC<SelectInputProps> = ({
               );
               return selectedOption?.label || "";
             }}
-            sx={{
-              width: "100%",
-              "& .MuiSelect-select": {
-                backgroundColor: "#FFF",
-                "&:focus": {
-                  boxShadow: "none",
-                  borderColor: "none",
-                },
-              },
-            }}
           >
             {field.options?.map((option) => (
               <MenuItem key={option.value} value={option.value}>
@@ -63,13 +52,7 @@ export const SelectInput: React.FC<SelectInputProps> = ({
           </Select>
 
           {field.description && (
-            <FormHelperText
-              sx={{
-                ...helperTextStyles,
-              }}
-            >
-              {field.description}
-            </FormHelperText>
+            <FormHelperText>{field.description}</FormHelperText>
           )}
         </FormControl>
       )}

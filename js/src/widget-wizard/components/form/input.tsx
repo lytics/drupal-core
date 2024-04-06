@@ -1,4 +1,4 @@
-import React from "react";
+import React, { useEffect } from "react";
 import { TextField } from "@mui/material";
 import { Field } from "../../data/pfa-fields";
 import { helperTextStyles } from "../styles/inputLabel";
@@ -36,6 +36,13 @@ export const TextInput: React.FC<TextInputProps> = (textInputProps) => {
     handleChange(fieldId, cleansedValue);
   };
 
+  useEffect(() => {
+    console.log("would hide", field.id);
+    if (!visible) {
+      handleInputChange(field.id, "");
+    }
+  }, [visible]);
+
   return (
     <>
       {visible && (
@@ -52,17 +59,6 @@ export const TextInput: React.FC<TextInputProps> = (textInputProps) => {
           required={field.required}
           helperText={field.description || undefined}
           InputLabelProps={{ shrink: shrink || true }}
-          sx={{
-            width: "100%",
-            ".MuiFormHelperText-root": helperTextStyles,
-            "& .MuiInputBase-input": {
-              backgroundColor: "#FFF",
-              "&:focus": {
-                boxShadow: "none",
-                borderColor: "none",
-              },
-            },
-          }}
         />
       )}
     </>

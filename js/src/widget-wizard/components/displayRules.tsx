@@ -6,6 +6,7 @@ import { TextInput } from "../components/form/input";
 import { SelectMultipleInput } from "../components/form/selectMultiple";
 import { ConditionGroup } from "../components/form/conditionGroup";
 import { SectionHeader } from "../components/form/sectionHeader";
+import { EmptyState } from "../utility/emptyState";
 import {
   layout,
   displayConditions,
@@ -61,12 +62,18 @@ export const DisplayRulesSection: React.FC<DisplayRulesSectionProps> = ({
 
   return (
     <NumberedSection
-      number={5}
+      number={6}
       headline={
         "Are there any other special conditions you'd like your widget to display under?"
       }
     >
-      {!isFieldSet(layout.id) && <>Layout not set.</>}
+      {!isFieldSet(layout.id) && (
+        <EmptyState
+          message={
+            "Please select a layout before configuring display conditions."
+          }
+        />
+      )}
       {isFieldSet(layout.id) && (
         <>
           <SelectMultipleInput

@@ -188,7 +188,9 @@ class WidgetManagerForm extends FormBase
     ];
 
     $form['widget_wizard'] = [
-      '#markup' => Markup::create('<lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '" availableaudiences="' . base64_encode(json_encode($audiences)) . '"></lytics-widgetwiz>'),
+      '#markup' => Markup::create('
+        <lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '" availableaudiences="' . base64_encode(json_encode($audiences)) . '" titlefield="edit-title" descriptionfield="edit-description" statusfield="edit-status" configurationfield="edit-configuration" >
+        </lytics-widgetwiz>'),
       '#attached' => [
         'library' => [
           'lytics/lytics-web-component',
