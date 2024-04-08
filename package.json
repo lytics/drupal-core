@@ -1,6 +1,6 @@
 {
   "name": "drupal-lytics",
-  "version": "0.0.1",
+  "version": "1.0.4",
   "main": "index.js",
   "type": "module",
   "repository": "git@github.com:lytics/drupal-core.git",
