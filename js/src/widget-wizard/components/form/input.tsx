@@ -37,7 +37,6 @@ export const TextInput: React.FC<TextInputProps> = (textInputProps) => {
   };
 
   useEffect(() => {
-    console.log("would hide", field.id);
     if (!visible) {
       handleInputChange(field.id, "");
     }

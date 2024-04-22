@@ -72,7 +72,6 @@ export const FormNodeEditor: React.FC<FormNodeEditorProps> = ({
     setOptions(field.values || []);
 
     if (field.name !== "" && field.name !== undefined) {
-      console.log("fn", field.name);
       setOpen(false);
     } else {
       setOpen(true);
@@ -89,7 +88,6 @@ export const FormNodeEditor: React.FC<FormNodeEditorProps> = ({
         setPlaceholder(cleansedValue);
         break;
       case "name":
-        console.log("test");
         cleansedValue = cleansedValue.toLowerCase().replace(/[^a-z0-9_-]/g, "");
         setName(cleansedValue);
         break;
@@ -117,7 +115,6 @@ export const FormNodeEditor: React.FC<FormNodeEditorProps> = ({
   };
 
   const handleAddOption = () => {
-    console.log("Adding option");
     setOptions([...options, { label: "", value: "" }]);
   };
 

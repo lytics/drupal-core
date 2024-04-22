@@ -140,7 +140,6 @@ export class PathforaHandler {
 
     let module;
 
-    console.log("type", widget);
     switch (widget.details.type) {
       case "message":
         module = new this.client.Message(config);

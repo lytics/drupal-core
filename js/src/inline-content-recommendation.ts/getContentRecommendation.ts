@@ -1,83 +1,132 @@
 // ContentRecommendation.ts
 
-import { DrupalSettings } from "../../types/drupalTypes";
-import { getRecommendation } from "../api/getRecommendation";
+import {
+  getRecommendation,
+  RecommendationOptions,
+} from "../api/getRecommendation";
 
-// Ensure Drupal and drupalSettings are recognized
+// Init drupal
 declare const Drupal: any;
-declare const drupalSettings: any;
 
 export class ContentRecommendation {
   private static attached: boolean = false;
 
-  public static attach(context: HTMLElement, settings: DrupalSettings): void {
+  public static attach(context: HTMLElement): void {
     if (!ContentRecommendation.attached) {
       ContentRecommendation.attached = true;
 
       const populateRecommendation = async (entity: any): Promise<void> => {
+        // Get the UID
         const uid = entity?.data?.user?._uid;
-        const accountId = settings?.lytics?.account_id;
-        const collection = settings?.lytics?.content_collection_id;
-        const maxItems = settings?.lytics?.number_of_recommendations;
 
-        try {
-          const data = await getRecommendation(accountId, uid, collection);
-          const recContainer = document.querySelector("#rec-container");
+        // Get all Block Elements
+        const recContainers = document.querySelectorAll(
+          '[id*="rec-container-"]'
+        );
+        for (const element of Array.from(recContainers)) {
+          const recommendationConfig = JSON.parse(
+            atob(element.getAttribute("data-rec-config") || "")
+          );
 
-          if (recContainer) {
-            recContainer.innerHTML = "";
+          const accountId = recommendationConfig?.account_id;
+          const target = recommendationConfig?.element;
+          const maxItems = recommendationConfig?.number_of_recommendations;
 
-            let count = 0;
+          // if no account id, skip
+          if (!accountId) {
+            console.warn("No account ID provided for recommendations.");
+            return;
+          }
 
-            // handle invalid response due to no recommendation or error
-            if (!data || data.length === 0) {
-              recContainer.innerHTML = "No recommendations available.";
-              return;
-            }
+          if (!uid) {
+            console.warn("No visitor ID provided for recommendations.");
+            return;
+          }
 
-            data.forEach((rec: any) => {
-              if (count >= maxItems) {
+          // Validate options
+          const options = {
+            element: recommendationConfig?.element,
+            type: recommendationConfig?.recommendation_type,
+            collection: recommendationConfig?.content_collection_id,
+            engine: recommendationConfig?.interest_engine_id,
+            segment: recommendationConfig?.segment_id,
+            url: recommendationConfig?.url,
+            noShuffle: recommendationConfig?.dont_shuffle_results,
+            includeViewed: recommendationConfig?.include_viewed_content,
+            maxItems: recommendationConfig?.number_of_recommendations,
+          } as RecommendationOptions;
+
+          try {
+            const data = await getRecommendation(accountId, uid, options);
+            const recContainer = document.querySelector(`#${target}`);
+
+            if (recContainer) {
+              recContainer.innerHTML = "";
+
+              let count = 0;
+
+              // handle invalid response due to no recommendation or error
+              if (!data || data.length === 0) {
+                recContainer.innerHTML = "No recommendations available.";
                 return;
               }
 
-              const recItem = document.createElement("div");
+              data.forEach((rec: any) => {
+                if (count >= maxItems) {
+                  return;
+                }
 
-              recItem.classList.add(
-                "flex-container",
-                "flex-column",
-                "justify-start",
-                "align-stretch",
-                "flex-1",
-                "gap-small"
-              );
+                const recItem = document.createElement("div");
 
-              const img = document.createElement("img");
-              img.classList.add("rec-img");
-              img.src = rec.imageurls[0];
-              img.alt = `Image of ${rec.title}`;
-              recItem.appendChild(img);
+                recItem.classList.add(
+                  "flex-container",
+                  "flex-column",
+                  "justify-start",
+                  "align-stretch",
+                  "flex-1",
+                  "gap-small",
+                  "rec-item"
+                );
 
-              const recTitle = document.createElement("div");
-              recTitle.classList.add("rec-title");
-              recItem.appendChild(recTitle);
+                if (
+                  (rec?.primaryimageurl !== undefined &&
+                    rec?.primaryimageurl !== "") ||
+                  (rec?.imageurls?.length > 0 && rec?.imageurls?.[0] !== "")
+                ) {
+                  const img = document.createElement("img");
+                  img.classList.add("rec-img");
+                  img.alt = `Image of ${rec.title}`;
+                  img.src = rec.primaryimageurl || rec.imageurls[0];
+                  recItem.appendChild(img);
+                } else {
+                  return;
+                }
 
-              const titleLink = document.createElement("a");
-              titleLink.href = rec.url;
-              titleLink.innerHTML = `<strong>${rec.title}</strong>`;
-              recTitle.appendChild(titleLink);
+                const recTitle = document.createElement("div");
+                recTitle.classList.add("rec-title");
+                recItem.appendChild(recTitle);
 
-              const description = document.createElement("p");
-              description.classList.add("rec-description");
-              description.textContent = rec.description;
-              recItem.appendChild(description);
+                const titleLink = document.createElement("a");
+                const protocol = window.location.protocol;
+                titleLink.href = `${protocol}//${rec.url}`;
+                titleLink.innerHTML = `<strong>${rec.title}</strong>`;
+                recTitle.appendChild(titleLink);
 
-              recContainer.appendChild(recItem);
+                if (rec.description) {
+                  const description = document.createElement("p");
+                  description.classList.add("rec-description");
+                  description.textContent = rec.description;
+                  recItem.appendChild(description);
+                }
 
-              count++;
-            });
+                recContainer.appendChild(recItem);
+
+                count++;
+              });
+            }
+          } catch (error) {
+            console.error("Error fetching recommendations:", error);
           }
-        } catch (error) {
-          console.error("Error fetching recommendations:", error);
         }
       };
 
