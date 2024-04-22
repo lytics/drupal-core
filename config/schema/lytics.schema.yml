@@ -26,3 +26,32 @@ lytics.settings:
     domain:
       type: string
       label: "Domain"
+
+lytics.recommendation:
+  type: config_object
+  label: "Lytics Recommendation"
+  mapping:
+    recommendation_type:
+      type: string
+      label: "Type of Recommendation"
+    content_collection:
+      type: string
+      label: "Content Collection"
+    number_of_recommendations:
+      type: integer
+      label: "Total Number of Recommendations"
+    do_not_shuffle_results:
+      type: boolean
+      label: "Do Not Shuffle Results"
+    include_viewed_content:
+      type: boolean
+      label: "Include Recently Viewed Content"
+    interest_engine_id:
+      type: string
+      label: "Interest Engine to Power Recommendation"
+    segment_id:
+      type: string
+      label: "Segment ID to Power Recommendation"
+    url:
+      type: string
+      label: "URL to Power Recommendation"
