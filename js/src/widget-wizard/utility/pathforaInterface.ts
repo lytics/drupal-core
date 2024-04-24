@@ -144,6 +144,9 @@ export class PathforaHandler {
       case "message":
         module = new this.client.Message(config);
         break;
+      case "recommendation":
+        module = new this.client.Message(config);
+        break;
       case "form":
         module = new this.client.Form(config);
         break;

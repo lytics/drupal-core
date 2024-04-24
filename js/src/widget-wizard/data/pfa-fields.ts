@@ -58,6 +58,16 @@ import { OnInit } from "./fields/callbacks/onInit";
 import { OnLoad } from "./fields/callbacks/onLoad";
 import { Audience, AudienceWithOptions } from "./fields/audience";
 import { FormElements } from "./fields/formElements";
+import {
+  ContentCollection,
+  ContentCollectionWithOptions,
+  ContentVisited,
+  ContentShuffle,
+  ContentDisplayTitle,
+  ContentDisplayImage,
+  ContentDisplayDescription,
+  ContentDisplayDescriptionLimit,
+} from "./fields/recommend";
 
 export interface Field {
   id: string;
@@ -144,9 +154,15 @@ export const onLoad = OnLoad;
 export const audience = Audience;
 export const audienceWithOptions = AudienceWithOptions;
 export const formElements = FormElements;
+export const contentCollection = ContentCollection;
+export const contentCollectionWithOptions = ContentCollectionWithOptions;
+export const contentVisited = ContentVisited;
+export const contentShuffle = ContentShuffle;
+export const contentDisplayTitle = ContentDisplayTitle;
+export const contentDisplayImage = ContentDisplayImage;
+export const contentDisplayDescription = ContentDisplayDescription;
+export const contentDisplayDescriptionLimit = ContentDisplayDescriptionLimit;
 
-// form schema builder
-// content recommendations
 // display conditions
 //   showOnInit
 //   showOnMissingFields

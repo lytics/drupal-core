@@ -41,6 +41,12 @@ const getSelectOptions = (type: string): SelectOption[] => {
         OptionSlideout,
         // OptionInline,
       ];
+    case "recommendation":
+      return [
+        OptionModal,
+        OptionSlideout,
+        // OptionInline,
+      ];
     case "subscription":
       return [
         OptionModal,

@@ -58,6 +58,13 @@ import {
   onLoad,
   audience,
   formElements,
+  contentCollection,
+  contentVisited,
+  contentShuffle,
+  contentDisplayTitle,
+  contentDisplayImage,
+  contentDisplayDescription,
+  contentDisplayDescriptionLimit,
 } from "../data/pfa-fields";
 
 import { TextAreaInput } from "./form/textarea";
@@ -70,6 +77,7 @@ import { TargetingSection } from "./targeting";
 import { PositionSection } from "./position";
 import { BrandingSection } from "./branding";
 import { DisplayRulesSection } from "./displayRules";
+import { RecommendationSection } from "./recommendation";
 import { PathforaHandler } from "../utility/pathforaInterface";
 import { CallbackFnEditor } from "./form/callbackFn";
 import { FormBuilder } from "./formBuilder";
@@ -81,6 +89,7 @@ interface WidgetWizardProps {
   accesstoken?: string;
   pathforaconfig: string;
   availableaudiences: string;
+  availablecollections: string;
   availablefields: string;
 
   // parent fields
@@ -120,6 +129,7 @@ function TabPanel(props: TabPanelProps) {
 const WidgetWizard: React.FC<WidgetWizardProps> = ({
   pathforaconfig,
   availableaudiences,
+  availablecollections,
   titlefield,
   descriptionfield,
   statusfield,
@@ -137,6 +147,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   const [renderedConfig, setRenderedConfig] = useState(pathforaconfig);
   const [pathfora, setPathfora] = useState<any>();
   const [audiences, setAudiences] = useState<SelectOption[]>([]);
+  const [collections, setCollections] = useState<SelectOption[]>([]);
   const [slugLink, setSlugLink] = useState<boolean>(true);
 
   const fields: Field[] = [
@@ -195,12 +206,34 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
     onLoad,
     audience,
     formElements,
+    contentCollection,
+    contentVisited,
+    contentShuffle,
+    contentDisplayTitle,
+    contentDisplayImage,
+    contentDisplayDescription,
+    contentDisplayDescriptionLimit,
   ];
+
+  const tabToValueMapping = {
+    "basic-tab-0": 0,
+    "basic-tab-1": 1,
+    "basic-tab-2": 2,
+    "basic-tab-3": 3,
+    "basic-tab-4": 4,
+    "basic-tab-5": 5,
+    "basic-tab-6": 6,
+  };
 
   useEffect(() => {
     if (availableaudiences) {
       const decodedAudiences = atob(availableaudiences);
       setAudiences(JSON.parse(decodedAudiences));
+    }
+
+    if (availablecollections) {
+      const decodedCollections = atob(availablecollections);
+      setCollections(JSON.parse(decodedCollections));
     }
   }, []);
 
@@ -279,7 +312,9 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   };
 
   const handleBasicEditorTabChange = (event, newValue) => {
-    setBasicEditorTabValue(newValue);
+    const id = event.target.id;
+    const value = tabToValueMapping[id];
+    setBasicEditorTabValue(value);
   };
 
   const handleAdvancedEditorTabChange = (event, newValue) => {
@@ -723,7 +758,10 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                     orientation="vertical"
                     variant="scrollable"
                     value={basicEditorTabValue}
-                    onChange={handleBasicEditorTabChange}
+                    // onChange={handleBasicEditorTabChange}
+                    onChange={(event, newValue) =>
+                      handleBasicEditorTabChange(event, newValue)
+                    }
                     sx={{
                       borderRight: 1,
                       borderColor: "divider",
@@ -742,6 +780,9 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                     <Tab label="Display Rules" id={"basic-tab-4"} />
                     {formValues[type.id] === "form" && (
                       <Tab label="Form Fields" id={"basic-tab-5"} />
+                    )}
+                    {formValues[type.id] === "recommendation" && (
+                      <Tab label="Recommendation" id={"basic-tab-6"} />
                     )}
                   </Tabs>
 
@@ -803,6 +844,19 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
                       <FormBuilder
                         formValues={formValues}
                         handleChange={handleChange}
+                      />
+                    </TabPanel>
+                  )}
+
+                  {/* Recommendation Tab */}
+                  {formValues[type.id] === "recommendation" && (
+                    <TabPanel value={basicEditorTabValue} index={6}>
+                      <RecommendationSection
+                        formValues={formValues}
+                        handleChange={handleChange}
+                        formFieldVisibility={formFieldVisibility}
+                        spacing={inputSpaceVert}
+                        collections={collections}
                       />
                     </TabPanel>
                   )}

@@ -1,4 +1,13 @@
 import { Field } from "../pfa-fields";
+import {
+  contentCollection,
+  contentVisited,
+  contentShuffle,
+  contentDisplayTitle,
+  contentDisplayImage,
+  contentDisplayDescription,
+  contentDisplayDescriptionLimit,
+} from "../pfa-fields";
 
 export const Type: Field = {
   id: "type",
@@ -15,11 +24,27 @@ export const Type: Field = {
       label: "Lead Capture Form",
       value: "form",
     },
+    {
+      label: "Content Recommendation",
+      value: "recommendation",
+    },
   ],
   dependencies: [
     {
       value: "form",
       fieldsToShow: ["formElements"],
+    },
+    {
+      value: "recommendation",
+      fieldsToShow: [
+        "contentCollection",
+        "contentVisited",
+        "contentShuffle",
+        "contentDisplayTitle",
+        "contentDisplayImage",
+        "contentDisplayDescription",
+        "contentDisplayDescriptionLimit",
+      ],
     },
   ],
   required: true,
