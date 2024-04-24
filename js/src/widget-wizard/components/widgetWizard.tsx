@@ -127,6 +127,7 @@ function TabPanel(props: TabPanelProps) {
 }
 
 const WidgetWizard: React.FC<WidgetWizardProps> = ({
+  accountid,
   pathforaconfig,
   availableaudiences,
   availablecollections,
@@ -241,7 +242,7 @@ const WidgetWizard: React.FC<WidgetWizardProps> = ({
   useEffect(() => {
     const pathforaHandler = async () => {
       try {
-        const handler = new PathforaHandler(true);
+        const handler = new PathforaHandler(true, true, accountid);
         await new Promise((resolve) => setTimeout(resolve, 1000)); // Adjust the delay as needed
         setPathfora(handler);
       } catch (error) {
