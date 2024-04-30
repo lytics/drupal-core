@@ -4,7 +4,7 @@ The Lytics Drupal Module seamlessly integrates Drupal 10+ with the Lytics Custom
 
 ## Features
 
-- **Installation:** Install the Lytics module effortlessly, enabling seamless synchronization of user data between Drupal and the Lytics platform.
+- **Installation:** Install the Lytics JS tag effortlessly, enabling seamless synchronization of user data between Drupal and the Lytics platform.
 - **Data Collection:** Collect comprehensive visitor data from your Drupal site in real-time, enriching your Lytics customer profiles.
 - **Identity Resolution:** Unify user identities across devices and sessions, leveraging Lytics to dynamically personalize site content based on comprehensive user data and segments.
 - **Behavioral Insights:** Gain deep insights into user behavior, allowing for dynamic content personalization based on actionable data and user segments identified by Lytics.
@@ -17,12 +17,6 @@ The Lytics Drupal Module seamlessly integrates Drupal 10+ with the Lytics Custom
 - Drupal 10.x or higher
 - PHP 7.4 or higher
 - A valid Lytics account
-
-## Installation
-
-1. **Download the Module**: Obtain the latest version of the Lytics module from the Drupal.org project page or clone this repository to your local machine.
-2. **Place the Module**: Transfer the Lytics module to your Drupal site's `modules/contrib/` directory, as this is the recommended location for contributed modules in Drupal 10+. Note: This module utilizes Vite for its build process, which results in the creation of a `dist` directory. This `dist` directory should be considered the actual module directory. Additional details are provided below.
-3. **Activate the Module**: Use the Drupal admin panel to navigate to the *Extend* page, locate the `Lytics` module, and activate it.
 
 ## Configuration
 
