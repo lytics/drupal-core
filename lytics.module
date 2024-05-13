@@ -55,6 +55,11 @@ function lytics_page_attachments(array &$attachments)
         $payload = $cfgObj->config;
         $type = ucfirst($details->type);
 
+        // special handler for recommendation since they are messages
+        if ($type === 'Recommendation') {
+          $type = 'Message';
+        }
+
         // generate output
         $variable = '_pfacfg_' . $payload->id;
         $output = 'var ' . $variable . ' = {};' . "\n";;

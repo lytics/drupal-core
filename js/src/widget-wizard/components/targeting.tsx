@@ -12,6 +12,7 @@ import {
   SelectOption,
 } from "../data/pfa-fields";
 import { NumberedSection } from "../components/form/numberedSection";
+import { AdsClick, FindInPage } from "@mui/icons-material";
 
 interface TargetingSectionProps {
   formValues: { [key: string]: string };
@@ -35,7 +36,7 @@ export const TargetingSection: React.FC<TargetingSectionProps> = ({
   return (
     <>
       <NumberedSection
-        number={2}
+        icon={<AdsClick />}
         headline={
           "Would you like your widget only shown to a specific audience?"
         }
@@ -51,7 +52,7 @@ export const TargetingSection: React.FC<TargetingSectionProps> = ({
       </NumberedSection>
 
       <NumberedSection
-        number={3}
+        icon={<FindInPage />}
         headline={"Where would you like your widget to be displayed?"}
         sx={{ pt: 0 }}
       >

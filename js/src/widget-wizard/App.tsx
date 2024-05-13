@@ -87,6 +87,7 @@ type CoreWidgetWizardProps = {
   accesstoken: string;
   pathforaconfig: string;
   availableaudiences: string;
+  availablecollections: string;
   availablefields: string;
   titlefield: string;
   descriptionfield: string;
@@ -99,6 +100,7 @@ const CoreWidgetWizard: React.FC<CoreWidgetWizardProps> = ({
   accesstoken,
   pathforaconfig,
   availableaudiences,
+  availablecollections,
   availablefields,
   titlefield,
   descriptionfield,
@@ -116,6 +118,7 @@ const CoreWidgetWizard: React.FC<CoreWidgetWizardProps> = ({
           accesstoken={accesstoken || ""}
           pathforaconfig={pathforaconfig || ""}
           availableaudiences={availableaudiences || ""}
+          availablecollections={availablecollections || ""}
           availablefields={availablefields || ""}
           titlefield={titlefield || "edit-title"}
           descriptionfield={descriptionfield || "edit-description"}

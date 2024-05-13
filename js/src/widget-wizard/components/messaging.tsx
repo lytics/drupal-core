@@ -10,6 +10,8 @@ import {
   cancelMessage,
 } from "../data/pfa-fields";
 
+import { Message } from "@mui/icons-material";
+
 import { TextAreaInput } from "../components/form/textarea";
 import { TextInput } from "../components/form/input";
 import { CheckboxInput } from "../components/form/checkbox";
@@ -32,7 +34,7 @@ export const MessagingSection: React.FC<MessagingSectionProps> = ({
 }) => {
   return (
     <NumberedSection
-      number={1}
+      icon={<Message />}
       headline={"What would you like your widget to say?"}
     >
       <TextInput

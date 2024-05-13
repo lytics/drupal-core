@@ -7,6 +7,7 @@ import { SelectMultipleInput } from "../components/form/selectMultiple";
 import { ConditionGroup } from "../components/form/conditionGroup";
 import { SectionHeader } from "../components/form/sectionHeader";
 import { EmptyState } from "../utility/emptyState";
+import { RemoveRedEye } from "@mui/icons-material";
 import {
   layout,
   displayConditions,
@@ -62,7 +63,7 @@ export const DisplayRulesSection: React.FC<DisplayRulesSectionProps> = ({
 
   return (
     <NumberedSection
-      number={6}
+      icon={<RemoveRedEye />}
       headline={
         "Are there any other special conditions you'd like your widget to display under?"
       }

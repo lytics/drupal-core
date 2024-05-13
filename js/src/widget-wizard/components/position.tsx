@@ -1,5 +1,6 @@
 import React from "react";
 import { Stack } from "@mui/material";
+import { ControlCamera } from "@mui/icons-material";
 import { TextInput } from "../components/form/input";
 import { SelectInput } from "../components/form/select";
 import { NumberedSection } from "../components/form/numberedSection";
@@ -36,7 +37,7 @@ export const PositionSection: React.FC<PositionSectionProps> = ({
   return (
     <NumberedSection
       inputSpaceVertical={spacing}
-      number={4}
+      icon={<ControlCamera />}
       headline={"Where and how would you like your widget to appear?"}
     >
       <SelectInput

@@ -77,9 +77,9 @@ class WidgetManagerForm extends FormBase
     $apitoken = $config->get('apitoken');
     $config = $lytics_widget ? $lytics_widget->getConfiguration() : '';
 
-    function getAvailableAudiences($apitoken)
+    function getAvailableAudiences($apitoken, $table, $onlyPublic)
     {
-      $url = "https://api.lytics.io/v2/segment?table=user&valid=true&kind=segment";
+      $url = "https://api.lytics.io/v2/segment?table=".$table."&valid=true&kind=segment";
 
       $ch = curl_init($url);
       curl_setopt($ch, CURLOPT_RETURNTRANSFER, true);
@@ -109,11 +109,17 @@ class WidgetManagerForm extends FormBase
         return [];
       }
 
-      $segs = $data['data'];
-
-      $publicSegments = array_filter($segs, function ($segment) {
+      $allSegments = $data['data'];
+      $publicSegments = array_filter($allSegments, function ($segment) {
         return $segment['is_public'] === true;
       });
+
+      $filteredSegments = [];
+      if($onlyPublic){
+        $filteredSegments = $publicSegments;
+      } else {
+        $filteredSegments = $allSegments;
+      }
 
       $options = array_map(function ($segment) {
         return array(
@@ -121,7 +127,7 @@ class WidgetManagerForm extends FormBase
           'value' => $segment['slug_name'],
           'type' => 'string'
         );
-      }, $publicSegments);
+      }, $filteredSegments);
 
       usort($options, function ($a, $b) {
         return strcmp($a['label'], $b['label']);
@@ -130,7 +136,8 @@ class WidgetManagerForm extends FormBase
       return $options;
     }
 
-    $audiences = getAvailableAudiences($apitoken);
+    $audiences = getAvailableAudiences($apitoken, 'user', true);
+    $collections = getAvailableAudiences($apitoken, 'content', false);
 
     $form['id'] = [
       '#type' => 'hidden',
@@ -189,7 +196,7 @@ class WidgetManagerForm extends FormBase
 
     $form['widget_wizard'] = [
       '#markup' => Markup::create('
-        <lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '" availableaudiences="' . base64_encode(json_encode($audiences)) . '" titlefield="edit-title" descriptionfield="edit-description" statusfield="edit-status" configurationfield="edit-configuration" >
+        <lytics-widgetwiz accountid="' . $accountID . '" accesstoken="' . $apitoken . '" pathforaconfig="' . base64_encode($config) . '" availableaudiences="' . base64_encode(json_encode($audiences)) . '" availablecollections="' . base64_encode(json_encode($collections)) . '" titlefield="edit-title" descriptionfield="edit-description" statusfield="edit-status" configurationfield="edit-configuration" >
         </lytics-widgetwiz>'),
       '#attached' => [
         'library' => [

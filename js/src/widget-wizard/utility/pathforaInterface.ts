@@ -1,10 +1,25 @@
 export class PathforaHandler {
   private client: any;
 
-  constructor(loadPathforaLibrary = false) {
+  constructor(
+    loadPathforaLibrary = false,
+    loadLyticsTag = false,
+    accountId = ""
+  ) {
+    if (loadLyticsTag) {
+      console.log("Adding JSTAG shim to the page");
+      this.loadJSTAGLibrary(accountId)
+        .then(() => {
+          console.log("JSTAG loaded successfully");
+        })
+        .catch((error) => {
+          console.error("Error loading JSTAG script:", error);
+        });
+    }
+
     if (loadPathforaLibrary) {
-      console.log("Adding Pathfora");
-      this.loadPathforaLibrary("https://c.lytics.io/static/pathfora.min.js")
+      console.log("Adding Pathfora shim to the page");
+      this.loadPathforaLibrary("https://c.lytics.io/static/pathfora.js")
         .then(() => {
           this.client = (window as any).pathfora;
           console.log("Pathfora loaded successfully");
@@ -22,6 +37,19 @@ export class PathforaHandler {
       script.onload = () => resolve();
       script.onerror = () => reject(`Error loading script: ${url}`);
       document.body.appendChild(script);
+    });
+  }
+
+  loadJSTAGLibrary(accountid: string): Promise<void> {
+    return new Promise((resolve, reject) => {
+      const script = document.createElement("script");
+      script.textContent = `!function(){"use strict";var o=window.jstag||(window.jstag={}),r=[];function n(e){o[e]=function(){for(var n=arguments.length,t=new Array(n),i=0;i<n;i++)t[i]=arguments[i];r.push([e,t])}}n("send"),n("mock"),n("identify"),n("pageView"),n("unblock"),n("getid"),n("setid"),n("loadEntity"),n("getEntity"),n("on"),n("once"),n("call"),o.loadScript=function(n,t,i){var e=document.createElement("script");e.async=!0,e.src=n,e.onload=t,e.onerror=i;var o=document.getElementsByTagName("script")[0],r=o&&o.parentNode||document.head||document.body,c=o||r.lastChild;return null!=c?r.insertBefore(e,c):r.appendChild(e),this},o.init=function n(t){return this.config=t,this.loadScript(t.src,function(){if(o.init===n)throw new Error("Load error!");o.init(o.config),function(){for(var n=0;n<r.length;n++){var t=r[n][0],i=r[n][1];o[t].apply(o,i)}r=void 0}()}),this}}();
+      jstag.init({
+        src: 'https://c.lytics.io/api/tag/${accountid}/latest.min.js',
+        stream: 'drupal-widget-test'
+      });`;
+      document.body.appendChild(script);
+      resolve();
     });
   }
 
@@ -131,6 +159,7 @@ export class PathforaHandler {
 
   testWidget(widget): void {
     let config = widget.config;
+    let details = widget.details;
 
     config.id = "test-widget";
 
@@ -138,10 +167,33 @@ export class PathforaHandler {
       config.displayConditions.urlContains = [];
     }
 
+    if (config?.displayConditions?.hideAfterAction) {
+      config.displayConditions.hideAfterAction = {};
+    }
+
+    if (config?.displayConditions?.showOnExitIntent) {
+      config.displayConditions.showOnExitIntent = false;
+    }
+
+    if (config?.displayConditions?.impressions) {
+      config.displayConditions.impressions = {};
+    }
+
+    if (config?.displayConditions?.pageVisits) {
+      config.displayConditions.pageVisits = 0;
+    }
+
+    if (config?.displayConditions?.scrollPercentageToDisplay) {
+      config.displayConditions.scrollPercentageToDisplay = 0;
+    }
+
     let module;
 
     switch (widget.details.type) {
       case "message":
+        module = new this.client.Message(config);
+        break;
+      case "recommendation":
         module = new this.client.Message(config);
         break;
       case "form":
