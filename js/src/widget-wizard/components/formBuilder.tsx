@@ -17,6 +17,7 @@ import {
   Delete,
   Edit,
   Save,
+  EditNote,
 } from "@mui/icons-material";
 import { NumberedSection } from "../components/form/numberedSection";
 import { formElements as formElementsData } from "../data/pfa-fields";
@@ -471,7 +472,7 @@ export const FormBuilder: React.FC<FormBuilderProps> = ({
 
   return (
     <NumberedSection
-      number={7}
+      icon={<EditNote />}
       headline={
         "Configure the inputs you would like to capture from your visitors in this lead capture form."
       }

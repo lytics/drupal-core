@@ -18,7 +18,7 @@ import { TextInput } from "./form/input";
 import { SelectInput } from "./form/select";
 import { CheckboxInput } from "./form/checkbox";
 import { NumberedSection } from "./form/numberedSection";
-
+import { Recommend } from "@mui/icons-material";
 import { Stack } from "@mui/material";
 
 interface RecommendationSectionProps {
@@ -43,7 +43,7 @@ export const RecommendationSection: React.FC<RecommendationSectionProps> = ({
   }, []);
 
   return (
-    <NumberedSection number={5} headline={"Contenty things?"}>
+    <NumberedSection icon={<Recommend />} headline={"Recommendation Settings"}>
       <SelectInput
         field={contentCollection}
         visible={

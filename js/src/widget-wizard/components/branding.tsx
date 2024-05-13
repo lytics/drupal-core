@@ -3,9 +3,11 @@ import { SelectInput } from "../components/form/select";
 import { ColorInput } from "../components/form/color";
 import { NumberedSection } from "../components/form/numberedSection";
 import { ColorPicker } from "../components/form/colorPicker";
+import { Home } from "@mui/icons-material";
 
 import {
   theme,
+  backgroundColor,
   textColor,
   headlineColor,
   closeColor,
@@ -29,7 +31,7 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({
 }) => {
   return (
     <NumberedSection
-      number={5}
+      icon={<Home />}
       headline={"How would you like to configure the design of your widget?"}
     >
       <SelectInput
@@ -40,6 +42,15 @@ export const BrandingSection: React.FC<BrandingSectionProps> = ({
       />
 
       <ColorPicker>
+        <ColorInput
+          field={backgroundColor}
+          visible={
+            formFieldVisibility[backgroundColor.id] || !backgroundColor.hidden
+          }
+          formValues={formValues}
+          handleChange={handleChange}
+        />
+
         <ColorInput
           field={textColor}
           visible={formFieldVisibility[textColor.id] || !textColor.hidden}

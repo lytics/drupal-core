@@ -76,8 +76,8 @@ export const URLContainsBuilder: React.FC<MatchValueFormProps> = ({
         return (
           <>
             Enter a value that should match any portion of your target URL. For
-            example, entering <b style={{ color: PinkHighlight }}>example</b>{" "}
-            will match https://test.com/my/
+            example, entering <b style={{ color: PinkHighlight }}>test</b> will
+            match https://test.com/my/
             <b style={{ color: PinkHighlight }}>test</b>
             /path
           </>
