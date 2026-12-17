@@ -44,7 +44,7 @@
     "react-monaco-editor": "^0.55.0",
     "react-syntax-highlighter": "^15.5.0",
     "react-to-webcomponent": "^2.0.0",
-    "serialize-javascript": "^6.0.2",
+    "serialize-javascript": "^7.0.3",
     "terser": "^5.29.2"
   }
 }
