@@ -109,7 +109,9 @@ export class ContentRecommendation {
                 const titleLink = document.createElement("a");
                 const protocol = window.location.protocol;
                 titleLink.href = `${protocol}//${rec.url}`;
-                titleLink.innerHTML = `<strong>${rec.title}</strong>`;
+                const titleText = document.createElement("strong");
+                titleText.textContent = rec.title;
+                titleLink.appendChild(titleText);
                 recTitle.appendChild(titleLink);
 
                 if (rec.description) {
